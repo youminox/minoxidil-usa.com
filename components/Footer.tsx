@@ -1,7 +1,11 @@
 import Link from 'next/link';
+import { getAllPosts, getCategories } from '@/lib/posts';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  const totalPosts = getAllPosts().length;
+  const categories = getCategories();
+  const catCount = (slug: string) => categories.find((c) => c.slug === slug)?.count ?? 0;
 
   return (
     <footer className="bg-slate-950 text-white pt-16 pb-10 border-t border-slate-800">
@@ -18,14 +22,21 @@ export default function Footer() {
               </span>
             </Link>
             <p className="text-slate-400 text-sm leading-relaxed mb-6">
-              The premier US educational resource for hair restoration and beard growth. Explore 1,250+ science-backed guides on topical and cream-based Minoxidil, dosages, comparisons, and safe usage.
+              The evidence-based US educational resource for hair restoration and beard growth. Explore {totalPosts} curated, PubMed- and FDA-cited guides on topical and cream-based Minoxidil, dosages, comparisons, and safe usage.
             </p>
             <div className="bg-slate-900/90 border border-primary-500/30 rounded-2xl p-4">
               <p className="text-xs font-bold uppercase tracking-wider text-primary-400 mb-1">
                 Created &amp; Powered by You Minox
               </p>
               <p className="text-xs text-slate-300 leading-relaxed mb-3">
-                Founded by <strong>Charlie Lingan</strong> and proudly sponsored by{' '}
+                Founded by{' '}
+                <Link
+                  href="/author/charlie-lingan/"
+                  className="text-white font-semibold underline hover:text-primary-300"
+                >
+                  Charlie Lingan
+                </Link>{' '}
+                and proudly sponsored by{' '}
                 <a
                   href="https://youminox.com/"
                   target="_blank"
@@ -34,7 +45,7 @@ export default function Footer() {
                 >
                   You Minox (youminox.com)
                 </a>{' '}
-                to share honest, real experiences about cream-based Minoxidil.
+                to share honest, evidence-based guidance about cream-based Minoxidil.
               </p>
               <a
                 href="https://youminox.com/"
@@ -55,27 +66,27 @@ export default function Footer() {
             <ul className="space-y-3 text-sm">
               <li>
                 <Link href="/hair/" className="text-slate-400 hover:text-primary-400 transition-colors">
-                  Hair Regrowth Guides (161)
+                  Hair Regrowth Guides ({catCount('hair')})
                 </Link>
               </li>
               <li>
                 <Link href="/beard/" className="text-slate-400 hover:text-primary-400 transition-colors">
-                  Beard Growth &amp; Care (83)
+                  Beard Growth &amp; Care ({catCount('beard')})
                 </Link>
               </li>
               <li>
                 <Link href="/comparison/" className="text-slate-400 hover:text-primary-400 transition-colors">
-                  Treatment Comparisons (400)
+                  Treatment Comparisons ({catCount('comparison')})
                 </Link>
               </li>
               <li>
                 <Link href="/women/" className="text-slate-400 hover:text-primary-400 transition-colors">
-                  Minoxidil for Women (129)
+                  Minoxidil for Women ({catCount('women')})
                 </Link>
               </li>
               <li>
                 <Link href="/side-effects/" className="text-slate-400 hover:text-primary-400 transition-colors">
-                  Side Effects &amp; Safety (131)
+                  Side Effects &amp; Safety ({catCount('side-effects')})
                 </Link>
               </li>
             </ul>
@@ -89,33 +100,48 @@ export default function Footer() {
             <ul className="space-y-3 text-sm">
               <li>
                 <Link href="/faq/" className="text-slate-400 hover:text-primary-400 transition-colors">
-                  Frequently Asked Questions (236)
+                  Clinical FAQ ({catCount('faq')})
                 </Link>
               </li>
               <li>
                 <Link href="/usage/" className="text-slate-400 hover:text-primary-400 transition-colors">
-                  Usage &amp; Application (55)
+                  Usage &amp; Application ({catCount('usage')})
                 </Link>
               </li>
               <li>
                 <Link href="/reviews/" className="text-slate-400 hover:text-primary-400 transition-colors">
-                  Product Reviews (33)
+                  Product Reviews ({catCount('reviews')})
                 </Link>
               </li>
               <li>
                 <Link href="/science/" className="text-slate-400 hover:text-primary-400 transition-colors">
-                  Cellular Science (24)
+                  Cellular Science ({catCount('science')})
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Legal & Brand Links */}
+          {/* About, Editorial & Legal Links */}
           <div className="lg:col-span-3">
             <h3 className="text-xs font-bold text-slate-300 uppercase tracking-wider mb-5">
-              Legal &amp; Official Links
+              About, Trust &amp; Legal
             </h3>
             <ul className="space-y-3 text-sm">
+              <li>
+                <Link href="/about/" className="text-slate-300 hover:text-primary-400 font-medium transition-colors">
+                  About Minoxidil USA
+                </Link>
+              </li>
+              <li>
+                <Link href="/editorial-policy/" className="text-slate-300 hover:text-primary-400 font-medium transition-colors">
+                  Editorial &amp; Citation Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/author/charlie-lingan/" className="text-slate-300 hover:text-primary-400 font-medium transition-colors">
+                  Author: Charlie Lingan
+                </Link>
+              </li>
               <li>
                 <Link href="/privacy-policy/" className="text-slate-400 hover:text-primary-400 transition-colors">
                   Privacy Policy
@@ -175,7 +201,10 @@ export default function Footer() {
             >
               You Minox (youminox.com)
             </a>{' '}
-            &bull; Founded by Charlie Lingan
+            &bull; Founded by{' '}
+            <Link href="/author/charlie-lingan/" className="text-slate-300 hover:text-primary-400 underline">
+              Charlie Lingan
+            </Link>
           </p>
         </div>
       </div>

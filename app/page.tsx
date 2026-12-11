@@ -24,15 +24,37 @@ export default function HomePage() {
   const posts = getAllPosts();
   const categories = getCategories();
 
-  const editorsPicks = posts.slice(0, 6);
+  const editorsPickSlugs = [
+    'cream-based-minoxidil-vs-liquid-and-foam-complete-comparison',
+    'minoxidil-foam-vs-liquid',
+    'minoxidil-vs-finasteride',
+    'rosemary-oil-vs-minoxidil',
+    'derma-roller-microneedling-and-minoxidil-routine-wait-times',
+    'how-to-fill-patchy-beard-with-cream-minoxidil-timeline',
+  ];
+  const postBySlug = new Map(posts.map((p) => [p.slug, p]));
+  const curatedPicks = editorsPickSlugs
+    .map((s) => postBySlug.get(s))
+    .filter((p): p is Post => Boolean(p));
+  const editorsPicks =
+    curatedPicks.length >= 6
+      ? curatedPicks
+      : [...curatedPicks, ...posts.filter((p) => !editorsPickSlugs.includes(p.slug))].slice(0, 6);
+
   const homeAmazon = getAmazonContextForCategory('home');
-  const topGscPowerPages = [...posts]
+  const editorsSet = new Set(editorsPicks.map((p) => p.slug));
+  const nov2026Pillars = posts.filter((p) => (p.date || '') >= '2026-11-01' && !editorsSet.has(p.slug));
+  const topGscRemaining = [...posts]
+    .filter((p) => !editorsSet.has(p.slug) && !nov2026Pillars.some((n) => n.slug === p.slug))
     .sort((a: any, b: any) => {
-      const scoreA = (a.gscClicks || 0) * 100 + (a.gscImpressions || 0);
-      const scoreB = (b.gscClicks || 0) * 100 + (b.gscImpressions || 0);
+      const scoreA = (a.isPowerPage ? 5000 : 0) + (a.gscClicks || 0) * 100 + (a.gscImpressions || 0);
+      const scoreB = (b.isPowerPage ? 5000 : 0) + (b.gscClicks || 0) * 100 + (b.gscImpressions || 0);
       return scoreB - scoreA;
-    })
-    .slice(0, 12);
+    });
+  const topGscPowerPages = [...nov2026Pillars, ...topGscRemaining].slice(0, 18);
+
+  const faqCount = categories.find((c) => c.slug === 'faq')?.count ?? 0;
+  const beardCount = categories.find((c) => c.slug === 'beard')?.count ?? 0;
   const beardGuides = posts.filter((p) => p.category === 'beard').slice(0, 4);
   const hairAndWomenGuides = posts
     .filter((p) => p.category === 'hair' || p.category === 'women')
@@ -133,7 +155,7 @@ export default function HomePage() {
           </h1>
 
           <p className="text-slate-200 text-lg md:text-xl max-w-3xl mx-auto mb-10 leading-relaxed">
-            Explore <strong className="text-white">1,252+ clinical &amp; practical articles</strong> on scalp regrowth, beard enhancement, cream-based vs. liquid formulations, dosages, and side effect prevention—proudly powered by{' '}
+            Explore <strong className="text-white">{posts.length} PubMed- &amp; FDA-cited clinical guides</strong> on scalp regrowth, beard enhancement, cream-based vs. liquid formulations, dosages, and side effect prevention—proudly powered by{' '}
             <a
               href="https://youminox.com/"
               target="_blank"
@@ -154,9 +176,9 @@ export default function HomePage() {
       <section className="bg-white border-b border-slate-200/80 py-10 px-4 relative z-20">
         <div className="max-w-6xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
           <div className="p-4 rounded-2xl bg-slate-50/70 border border-slate-100">
-            <div className="text-3xl sm:text-4xl font-extrabold text-primary-700 mb-1">1,252+</div>
+            <div className="text-3xl sm:text-4xl font-extrabold text-primary-700 mb-1">{posts.length}</div>
             <div className="text-slate-500 uppercase tracking-wider text-xs font-bold">
-              In-Depth Guides
+              Curated Clinical Guides
             </div>
           </div>
           <div className="p-4 rounded-2xl bg-slate-50/70 border border-slate-100">
@@ -246,7 +268,7 @@ export default function HomePage() {
               href="/faq/"
               className="inline-flex items-center gap-1.5 text-primary-700 font-bold hover:text-primary-900 transition-colors"
             >
-              Browse All 275+ FAQ Guides &rarr;
+              Browse All {faqCount} FAQ Guides &rarr;
             </Link>
           </div>
 
@@ -340,7 +362,7 @@ export default function HomePage() {
               href="/beard/"
               className="inline-flex items-center gap-1.5 text-primary-700 font-bold hover:text-primary-900 transition-colors"
             >
-              View All 83 Beard Guides &rarr;
+              View All {beardCount} Beard Guides &rarr;
             </Link>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">

@@ -1,16 +1,30 @@
 import fs from 'fs';
 import path from 'path';
 
+export interface PostReference {
+  title: string;
+  source: string;
+  year: string;
+  url: string;
+}
+
 export interface Post {
   slug: string;
   title: string;
+  seoTitle?: string;
   category: string;
   categoryName: string;
   date: string;
+  updatedAt?: string;
   readingTime?: number;
   excerpt: string;
   featuredImage: string;
   content?: string;
+  quickAnswer?: string;
+  references?: PostReference[];
+  gscImpressions?: number;
+  gscClicks?: number;
+  isPowerPage?: boolean;
 }
 
 export interface Category {

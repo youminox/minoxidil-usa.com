@@ -21,11 +21,11 @@ const outfit = Outfit({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Minoxidil USA — #1 Guide to Hair & Beard Regrowth | Powered by You Minox',
+    default: 'Minoxidil USA — Hair & Beard Regrowth Clinical Hub',
     template: '%s | Minoxidil USA',
   },
   description:
-    'Learn everything about Minoxidil in the USA: how it works, cream-based vs liquid formulas, beard growth routines, side effects, and clinical comparisons. Created by You Minox (youminox.com).',
+    'Evidence-based US guides on Minoxidil for hair & beard regrowth: clinical trials, foam vs. liquid vs. cream formulas, side effects, and safe routines.',
   metadataBase: new URL('https://minoxidil-usa.com'),
   alternates: {
     canonical: 'https://minoxidil-usa.com/',
@@ -35,9 +35,9 @@ export const metadata: Metadata = {
     type: 'website',
     siteName: 'Minoxidil USA',
     url: 'https://minoxidil-usa.com/',
-    title: 'Minoxidil USA — Hair & Beard Growth Knowledge Hub by You Minox',
+    title: 'Minoxidil USA — Evidence-Based Hair & Beard Growth Hub',
     description:
-      'Explore 1,252+ science-backed guides on Minoxidil for hair and beard growth, side effects, usage, and product comparisons. Sponsored by You Minox (youminox.com).',
+      'Explore PubMed- and FDA-cited guides on Minoxidil for hair and beard growth, side effects, daily wait times, and product comparisons. Sponsored by You Minox.',
     images: [
       {
         url: 'https://minoxidil-usa.com/images/brand/you-minox.webp',

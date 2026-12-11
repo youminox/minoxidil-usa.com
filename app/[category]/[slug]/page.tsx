@@ -33,10 +33,14 @@ export async function generateMetadata({
   const post = JSON.parse(fs.readFileSync(postPath, 'utf8'));
   if (post.category !== category) return {};
 
-  const seoTitle = post.seoTitle || post.title;
+  const rawTitle = (post.seoTitle || post.title || '').trim();
+  const titleObj =
+    `${rawTitle} | Minoxidil USA`.length <= 60
+      ? rawTitle
+      : { absolute: rawTitle };
   const description =
-    post.excerpt?.substring(0, 158) ||
-    `Complete US clinical guide on ${post.title}. Learn how Minoxidil works for hair and beard growth with You Minox.`;
+    post.excerpt ||
+    `Evidence-based US clinical guide on ${post.title}. Learn how Minoxidil works for hair and beard growth.`;
 
   const imageUrl = post.featuredImage
     ? post.featuredImage.startsWith('/')
@@ -45,17 +49,18 @@ export async function generateMetadata({
     : 'https://minoxidil-usa.com/images/brand/you-minox.webp';
 
   return {
-    title: seoTitle,
+    title: titleObj,
     description,
     alternates: {
       canonical: `https://minoxidil-usa.com/${category}/${slug}/`,
     },
     openGraph: {
-      title: seoTitle,
+      title: rawTitle,
       description,
       url: `https://minoxidil-usa.com/${category}/${slug}/`,
       type: 'article',
       publishedTime: post.date,
+      modifiedTime: post.updatedAt || post.date,
       images: [
         {
           url: imageUrl,
@@ -69,7 +74,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: 'summary_large_image',
-      title: seoTitle,
+      title: rawTitle,
       description,
       images: [imageUrl],
     },
@@ -172,6 +177,8 @@ export default async function ArticlePage({
   const faqs: Array<{ question: string; answer: string }> = post.faqs || [];
   const clinicalTable: { title: string; headers: string[]; rows: string[][] } | undefined =
     post.clinicalTable;
+  const references: Array<{ title: string; source: string; year: string; url: string }> =
+    post.references || [];
   const amazonContext = getAmazonContextForArticle({
     slug: post.slug,
     title: post.title,
@@ -179,41 +186,45 @@ export default async function ArticlePage({
   });
 
   // Combined Article + FAQPage Schema.org JSON-LD for Google Rich Results
-  const graphSchemas: any[] = [
-    {
-      '@type': 'Article',
-      '@id': `https://minoxidil-usa.com/${category}/${slug}/#article`,
-      headline: post.seoTitle || post.title,
-      description: post.excerpt,
-      image: [imageUrl],
-      datePublished: post.date,
-      dateModified: post.date,
-      inLanguage: 'en-US',
-      author: {
-        '@type': 'Person',
-        name: 'Charlie Lingan',
-        url: 'https://charlielingan.com/en',
-        sameAs: [
-          'https://charlielingan.com/en',
-          'https://charlielingan.com/es',
-          'https://youminox.com/',
-        ],
-      },
-      publisher: {
-        '@type': 'Organization',
-        name: 'Minoxidil USA — Powered by You Minox',
-        url: 'https://minoxidil-usa.com/',
-        logo: {
-          '@type': 'ImageObject',
-          url: 'https://minoxidil-usa.com/images/brand/minoxidil-usa-logo.webp',
-        },
-      },
-      mainEntityOfPage: {
-        '@type': 'WebPage',
-        '@id': `https://minoxidil-usa.com/${category}/${slug}/`,
+  const articleSchema: Record<string, any> = {
+    '@type': 'Article',
+    '@id': `https://minoxidil-usa.com/${category}/${slug}/#article`,
+    headline: post.seoTitle || post.title,
+    description: post.excerpt,
+    image: [imageUrl],
+    datePublished: post.date,
+    dateModified: post.updatedAt || post.date,
+    inLanguage: 'en-US',
+    author: {
+      '@type': 'Person',
+      name: 'Charlie Lingan',
+      url: 'https://minoxidil-usa.com/author/charlie-lingan/',
+      sameAs: [
+        'https://charlielingan.com/en',
+        'https://charlielingan.com/es',
+        'https://youminox.com/',
+      ],
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Minoxidil USA — Powered by You Minox',
+      url: 'https://minoxidil-usa.com/',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://minoxidil-usa.com/images/brand/minoxidil-usa-logo.webp',
       },
     },
-  ];
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': `https://minoxidil-usa.com/${category}/${slug}/`,
+    },
+  };
+
+  if (references.length > 0) {
+    articleSchema.citation = references.map((r) => r.url);
+  }
+
+  const graphSchemas: any[] = [articleSchema];
 
   if (faqs.length > 0) {
     graphSchemas.push({
@@ -268,9 +279,12 @@ export default async function ArticlePage({
                   ⏱️ {post.readingTime} min read
                 </span>
               )}
-              <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">
-                ✓ Medically Reviewed Guide (USA)
-              </span>
+              <Link
+                href="/editorial-policy/"
+                className="text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-3 py-1 rounded-full transition-colors"
+              >
+                ✓ Evidence-Based Guide (FDA &amp; PubMed Cited)
+              </Link>
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-slate-900 mb-5 leading-[1.15] tracking-tight">
@@ -290,14 +304,12 @@ export default async function ArticlePage({
                 <div>
                   <div className="font-bold text-slate-900">
                     By{' '}
-                    <a
-                      href="https://charlielingan.com/en"
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <Link
+                      href="/author/charlie-lingan/"
                       className="text-slate-900 hover:text-primary-700 hover:underline"
                     >
                       Charlie Lingan
-                    </a>{' '}
+                    </Link>{' '}
                     &bull;{' '}
                     <a
                       href="https://youminox.com/"
@@ -308,9 +320,9 @@ export default async function ArticlePage({
                       YouMinox.com
                     </a>
                   </div>
-                  <time className="text-xs text-slate-500" dateTime={post.date}>
+                  <time className="text-xs text-slate-500" dateTime={post.updatedAt || post.date}>
                     Updated{' '}
-                    {new Date(post.date).toLocaleDateString('en-US', {
+                    {new Date(`${post.updatedAt || post.date}T12:00:00Z`).toLocaleDateString('en-US', {
                       year: 'numeric',
                       month: 'long',
                       day: 'numeric',
@@ -346,10 +358,7 @@ export default async function ArticlePage({
             </div>
           )}
 
-          {/* AdSense Slot #1: Above the Fold / Below Featured Image (Highest Viewability & CPC) */}
-          <AdSenseUnit format="auto" minHeight="250px" label="Sponsored Advertisement" />
-
-          {/* Clinical Quick Answer Box (Targets Google Position #0 Featured Snippet) */}
+          {/* Clinical Quick Answer Box Above the Fold (Targets Google Featured Snippet & AI Overview) */}
           {post.quickAnswer && (
             <div className="my-6 bg-gradient-to-br from-emerald-50/90 via-white to-primary-50/60 border-l-4 border-primary-600 rounded-2xl p-5 sm:p-6 shadow-sm">
               <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-primary-800 mb-2">
@@ -387,6 +396,9 @@ export default async function ArticlePage({
               </ol>
             </nav>
           )}
+
+          {/* AdSense Slot #1: Placed BELOW Quick Answer & TOC for Clean Above-the-Fold UX */}
+          <AdSenseUnit format="auto" minHeight="250px" label="Sponsored Advertisement" />
 
           {/* Article Body Part 1 */}
           <div
@@ -498,6 +510,44 @@ export default async function ArticlePage({
                   </div>
                 ))}
               </div>
+            </section>
+          )}
+
+          {/* Clinical Sources & Scientific References (YMYL E-E-A-T Trust Signal) */}
+          {references.length > 0 && (
+            <section
+              aria-label="Clinical Sources and References"
+              className="my-8 bg-slate-50 rounded-2xl p-6 sm:p-7 border border-slate-200/90"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                  <span>📚</span>
+                  <span>Clinical Sources &amp; Scientific References</span>
+                </h2>
+                <Link
+                  href="/editorial-policy/"
+                  className="text-xs font-bold text-primary-700 hover:underline"
+                >
+                  Our Citation Policy &rarr;
+                </Link>
+              </div>
+              <ol className="space-y-2.5 text-xs sm:text-sm text-slate-700 list-decimal pl-5">
+                {references.map((ref, idx) => (
+                  <li key={idx} className="leading-relaxed">
+                    <a
+                      href={ref.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-slate-900 hover:text-primary-700 underline decoration-slate-300"
+                    >
+                      {ref.title}
+                    </a>{' '}
+                    <span className="text-slate-500">
+                      — {ref.source} ({ref.year})
+                    </span>
+                  </li>
+                ))}
+              </ol>
             </section>
           )}
 

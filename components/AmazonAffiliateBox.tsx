@@ -37,6 +37,7 @@ function CategoryIcon({
       ? '🎯'
       : type === 'skincare'
       ? '🧴'
+      : '✨';
 
   return (
     <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-amber-700 border border-amber-300/70 text-2xl shadow-2xs">
@@ -104,6 +105,16 @@ export default function AmazonAffiliateBox({
           </div>
         </div>
 
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-start gap-3.5">
+            <CategoryIcon type={primaryProduct.categoryType} />
+            <div>
+              <h3 className="text-base sm:text-lg font-extrabold text-slate-950 leading-snug">
+                {primaryProduct.title}
+              </h3>
+              <p className="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                {primaryProduct.subtitle}
+              </p>
             </div>
           </div>
 
@@ -154,6 +165,25 @@ export default function AmazonAffiliateBox({
           </div>
         </div>
 
+        <div className="space-y-3">
+          {products.map((product) => {
+            const url = buildAmazonUrl(product, region);
+            return (
+              <div
+                key={product.id}
+                className="rounded-xl bg-white/95 border border-amber-200/80 p-3.5 shadow-2xs"
+              >
+                <div className="flex items-start gap-2.5">
+                  <CategoryIcon type={product.categoryType} />
+                  <div className="min-w-0">
+                    <span className="inline-block text-[10px] font-extrabold text-amber-800">
+                      {product.badge}
+                    </span>
+                    <h4 className="text-xs font-extrabold text-slate-900 leading-snug">
+                      {product.title}
+                    </h4>
+                  </div>
+                </div>
                 <a
                   href={url}
                   target="_blank"
@@ -271,6 +301,7 @@ export default function AmazonAffiliateBox({
               </div>
 
 
+              <div className="mt-4 pt-3 border-t border-slate-200/80">
                 <a
                   href={url}
                   target="_blank"
