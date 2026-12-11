@@ -20,6 +20,69 @@ export async function generateStaticParams() {
   }));
 }
 
+const CTR_METADATA_OVERRIDES: Record<string, { title: string; description: string }> = {
+  'head-to-head-comparison-foam-vs-liquid-minoxidil': {
+    title: 'Minoxidil Foam vs. Liquid (2026): Absorption, Irritation & Results',
+    description:
+      'Clinical comparison of 5% Minoxidil foam vs. liquid: regrowth efficacy, propylene glycol scalp irritation, drying speed, beard use, and cost per month.',
+  },
+  'best-minoxidil-liquid-vs-foam': {
+    title: 'Liquid vs. Foam Minoxidil for Hair Regrowth: Which Works Faster?',
+    description:
+      'Should you pick Minoxidil liquid or foam for thinning hair? Compare follicle penetration, greasy residue, shedding timelines, and PG-free cream options.',
+  },
+  'which-gives-better-results-rogaine-foam-vs-liquid': {
+    title: 'Rogaine Foam vs. Liquid Results: 4-Month Clinical Regrowth Data',
+    description:
+      'Does Rogaine 5% foam or liquid regrow more hair? Review FDA clinical trial percentages, daily drying times, flaking rates, and cost differences.',
+  },
+  'key-differences-between-rogaine-foam-vs-liquid': {
+    title: '5 Key Differences Between Rogaine Foam & Liquid (Before You Buy)',
+    description:
+      'Compare Rogaine 5% foam vs. liquid side by side: vehicle ingredients (propylene glycol vs. foam), application precision for long hair, and itch relief.',
+  },
+  'head-to-head-comparison-rogaine-foam-vs-liquid': {
+    title: 'Rogaine Foam vs. Liquid: Drying Time, Cost & Shedding Compared',
+    description:
+      'Head-to-head breakdown of Rogaine foam and liquid 5% solutions: morning styling convenience, dropper accuracy, scalp dryness, and generic alternatives.',
+  },
+  'why-choose-rogaine-foam-vs-liquid': {
+    title: 'When to Choose Minoxidil Foam Over Liquid (Sensitive Scalp Guide)',
+    description:
+      'Experiencing dandruff or itch from liquid Minoxidil? Learn why propylene-glycol-free 5% foam and cream formulas cut irritation without losing regrowth.',
+  },
+  'which-one-should-you-use-minoxidil-vs-rosemary-oil': {
+    title: 'Minoxidil vs. Rosemary Oil: What 6-Month Clinical Trials Show',
+    description:
+      'Can rosemary oil really match 5% Minoxidil? We break down the 2015 Panahi trial, 2% vs. 5% dosing flaws, and realistic hair regrowth expectations.',
+  },
+  'key-differences-between-minoxidil-vs-rosemary-oil': {
+    title: 'Rosemary Oil vs. 5% Minoxidil: Clinical Efficacy & Side Effects',
+    description:
+      'Evidence-based comparison of rosemary essential oil and FDA-approved 5% Minoxidil for androgenetic alopecia: timelines, irritation, and combination use.',
+  },
+  'how-to-choose-between-minoxidil-vs-finasteride': {
+    title: 'Finasteride vs. Minoxidil (2026): DHT Blockers & Combo Results',
+    description:
+      'Compare Finasteride (DHT blocker) vs. Minoxidil (growth stimulant): standalone success rates, side effect profiles, and why combining both works best.',
+  },
+  'what-to-expect-from-minoxidil-vs-finasteride': {
+    title: 'Minoxidil vs. Finasteride Timeline: Month-by-Month Regrowth Data',
+    description:
+      'Month-by-month comparison of Minoxidil and Finasteride from shedding phase (weeks 2–6) to peak crown and hairline density at 6–12 months.',
+  },
+  'full-review-of-kirkland-minoxidil-review': {
+    title: 'Kirkland 5% Minoxidil Review (2026): Results, Flaking & Value',
+    description:
+      'Honest clinical review of Kirkland Signature 5% Minoxidil liquid and foam: active FDA equivalence to Rogaine, propylene glycol itch, and beard results.',
+  },
+  'everything-you-need-to-know-about-best-minoxidil-products': {
+    title: 'Best Minoxidil Brands in the US (2026): Foam, Liquid & Cream',
+    description:
+      'Compare the best US Minoxidil formulas for hair and beard growth: Rogaine, Kirkland 5%, and PG-free moisturizing cream bases ranked by skin tolerance.',
+  },
+};
+
 export async function generateMetadata({
   params,
 }: {
@@ -33,12 +96,14 @@ export async function generateMetadata({
   const post = JSON.parse(fs.readFileSync(postPath, 'utf8'));
   if (post.category !== category) return {};
 
-  const rawTitle = (post.seoTitle || post.title || '').trim();
+  const override = CTR_METADATA_OVERRIDES[slug];
+  const rawTitle = (override?.title || post.seoTitle || post.title || '').trim();
   const titleObj =
     `${rawTitle} | Minoxidil USA`.length <= 60
       ? rawTitle
       : { absolute: rawTitle };
   const description =
+    override?.description ||
     post.excerpt ||
     `Evidence-based US clinical guide on ${post.title}. Learn how Minoxidil works for hair and beard growth.`;
 

@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 
 interface AdSenseUnitProps {
+  slot?: string;
   format?: 'auto' | 'fluid' | 'rectangle';
   layout?: 'in-article';
   className?: string;
@@ -11,12 +12,14 @@ interface AdSenseUnitProps {
 }
 
 export default function AdSenseUnit({
+  slot,
   format = 'auto',
   layout,
   className = '',
   minHeight = '250px',
   label = 'Advertisement',
 }: AdSenseUnitProps) {
+  const resolvedSlot = slot || (layout === 'in-article' ? '5970091293' : '5366266691');
   const containerRef = useRef<HTMLDivElement>(null);
   const pushedRef = useRef(false);
 
@@ -66,6 +69,7 @@ export default function AdSenseUnit({
         className="adsbygoogle"
         style={{ display: 'block', width: '100%', textAlign: 'center' }}
         data-ad-client="ca-pub-1070738569472471"
+        data-ad-slot={resolvedSlot}
         data-ad-format={format}
         {...(layout ? { 'data-ad-layout': layout } : {})}
         data-full-width-responsive="true"

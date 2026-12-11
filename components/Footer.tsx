@@ -143,6 +143,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/contact/" className="text-slate-300 hover:text-primary-400 font-medium transition-colors">
+                  Contact Editorial Team
+                </Link>
+              </li>
+              <li>
                 <Link href="/privacy-policy/" className="text-slate-400 hover:text-primary-400 transition-colors">
                   Privacy Policy
                 </Link>

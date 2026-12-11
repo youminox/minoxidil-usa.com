@@ -53,6 +53,13 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
   },
   verification: {
     google: 'Eo980c9uw-ZN9yVjfmOxYxw5SsQtyMn7NSc4SOprwOY',
