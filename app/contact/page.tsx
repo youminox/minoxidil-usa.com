@@ -80,9 +80,9 @@ export default function ContactPage() {
                 info@charlielingan.com
               </a>
               <p className="text-sm text-slate-600 mt-2">
-                Data privacy inquiries, legal notices, and direct correspondence with founder{' '}
-                <Link href="/author/charlie-lingan/" className="text-primary-700 font-semibold underline">
-                  Charlie Lingan
+                Data privacy inquiries, legal notices, and direct correspondence with owner{' '}
+                <Link href="/carlos-eden-lingan-borja/" className="text-primary-700 font-semibold underline">
+                  CARLOS EDEN LINGAN BORJA (Charlie Lingan)
                 </Link>
                 .
               </p>

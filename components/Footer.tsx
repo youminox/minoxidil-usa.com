@@ -128,6 +128,11 @@ export default function Footer() {
             </h3>
             <ul className="space-y-3 text-sm">
               <li>
+                <Link href="/carlos-eden-lingan-borja/" className="text-slate-300 hover:text-primary-400 font-medium transition-colors">
+                  Ownership &amp; E-E-A-T
+                </Link>
+              </li>
+              <li>
                 <Link href="/about/" className="text-slate-300 hover:text-primary-400 font-medium transition-colors">
                   About Minoxidil USA
                 </Link>
@@ -192,24 +197,19 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
-          <p>
-            &copy; {currentYear} Minoxidil USA (minoxidil-usa.com). All rights reserved.
-          </p>
-          <p>
-            Developed by{' '}
-            <a
-              href="https://youminox.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary-400 hover:text-primary-300 font-semibold"
+        <div className="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-400">
+          <p className="text-slate-300">
+            This website is owned by{' '}
+            <Link
+              href="/carlos-eden-lingan-borja/"
+              className="font-bold text-primary-400 hover:text-primary-300 underline underline-offset-2"
             >
-              You Minox (youminox.com)
-            </a>{' '}
-            &bull; Founded by{' '}
-            <Link href="/author/charlie-lingan/" className="text-slate-300 hover:text-primary-400 underline">
-              Charlie Lingan
+              CARLOS EDEN LINGAN BORJA
             </Link>
+            .
+          </p>
+          <p className="text-slate-500">
+            &copy; {currentYear} Minoxidil USA (minoxidil-usa.com). All rights reserved.
           </p>
         </div>
       </div>
