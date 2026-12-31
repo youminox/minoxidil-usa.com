@@ -5,9 +5,18 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 export const metadata: Metadata = {
   title: 'Editorial Policy & Clinical Citation Standards',
   description:
-    'Read Minoxidil USA\'s editorial policy: how we cite PubMed trials and FDA OTC Monographs, maintain medical accuracy, and disclose sponsorships.',
+    'Read Minoxidil USA\'s editorial policy: how we cite PubMed trials and FDA-approved Drug Facts labels, maintain medical accuracy, and disclose sponsorships.',
   alternates: {
     canonical: 'https://minoxidil-usa.com/editorial-policy/',
+  },
+  openGraph: {
+    title: 'Editorial Policy & Clinical Citation Standards',
+    description:
+      'Read Minoxidil USA\'s editorial policy: how we cite PubMed trials and FDA-approved Drug Facts labels, maintain medical accuracy, and disclose sponsorships.',
+    url: 'https://minoxidil-usa.com/editorial-policy/',
+    type: 'website',
+    locale: 'en_US',
+    siteName: 'Minoxidil USA',
   },
 };
 
@@ -23,15 +32,15 @@ export default function EditorialPolicyPage() {
         <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
           Editorial Policy &amp; Clinical Citation Standards
         </h1>
-        <p className="text-sm text-slate-500">Last updated: December 11, 2026</p>
+        <p className="text-sm text-slate-500">Last updated: December 31, 2026</p>
 
         <div className="prose prose-slate prose-lg max-w-none">
-          <h2>1. Evidence-Based Sourcing (PubMed &amp; FDA OTC Monographs)</h2>
+          <h2>1. Evidence-Based Sourcing (PubMed &amp; FDA-approved Drug Facts labels)</h2>
           <p>
             Health and hair-loss information impacts real daily decisions. Every clinical guide on <strong>Minoxidil-USA.com</strong> is researched against primary dermatological literature, including:
           </p>
           <ul>
-            <li>U.S. Food and Drug Administration (FDA) OTC Topical Minoxidil Drug Facts &amp; Monographs.</li>
+            <li>U.S. Food and Drug Administration (FDA) approved Topical Minoxidil Drug Facts labels (NDAs &amp; generic ANDAs via NIH DailyMed).</li>
             <li>Peer-reviewed randomized clinical trials indexed in PubMed / National Library of Medicine (such as the <em>Journal of the American Academy of Dermatology</em>, <em>Dermatologic Therapy</em>, and <em>International Journal of Trichology</em>).</li>
             <li>Recognized dermatology consensus guidance regarding systemic absorption, microneedling wait intervals, pregnancy contraindications, and pet toxicity precautions.</li>
           </ul>

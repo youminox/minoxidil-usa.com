@@ -22,13 +22,13 @@ export default function ArticleCard({ post, priority = false }: ArticleCardProps
     >
       <div className="absolute top-0 left-0 h-1 w-full bg-gradient-to-r from-primary-600 via-brand-500 to-primary-400 opacity-0 group-hover:opacity-100 transition-opacity z-10" />
 
-      <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
+      <div className="relative aspect-video overflow-hidden bg-slate-100">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={post.featuredImage || '/images/brand/you-minox.webp'}
           alt={post.title}
-          width={800}
-          height={500}
+          width={1200}
+          height={675}
           loading={priority ? 'eager' : 'lazy'}
           decoding={priority ? 'sync' : 'async'}
           fetchPriority={priority ? 'high' : undefined}

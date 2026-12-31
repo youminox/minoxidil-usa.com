@@ -44,10 +44,12 @@ export default function CharlieLinganAuthorPage() {
       '@type': 'Person',
       '@id': 'https://minoxidil-usa.com/author/charlie-lingan/#person',
       name: 'Charlie Lingan',
+      alternateName: 'Carlos Eden Lingan Borja',
       jobTitle: 'Founder & Dermo-Cosmetic Hair Growth Researcher',
       url: 'https://minoxidil-usa.com/author/charlie-lingan/',
       image: 'https://minoxidil-usa.com/images/brand/charlie-lingan.webp',
       sameAs: [
+        'https://minoxidil-usa.com/carlos-eden-lingan-borja/',
         'https://charlielingan.com/en',
         'https://charlielingan.com/es',
         'https://youminox.com/',
@@ -100,7 +102,7 @@ export default function CharlieLinganAuthorPage() {
               Charlie Lingan
             </h1>
             <p className="text-slate-600 text-base sm:text-lg leading-relaxed mb-5">
-              Charlie Lingan is the founder of <strong>Minoxidil-USA.com</strong> and the creator of{' '}
+              Charlie Lingan (legal name <strong>Carlos Eden Lingan Borja</strong>) is the founder of <strong>Minoxidil-USA.com</strong> and the creator of{' '}
               <a
                 href="https://youminox.com/"
                 target="_blank"
@@ -112,7 +114,7 @@ export default function CharlieLinganAuthorPage() {
               , a dermo-cosmetic brand trusted by over 600,000+ community followers across TikTok, Instagram, and YouTube for pioneering gentle, propylene-glycol-free cream-based Minoxidil routines for hair and beard growth.
             </p>
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
-              After seeing thousands of users quit topical liquid Minoxidil due to severe flaking, dryness, and inconsistent online advice, Charlie launched Minoxidil USA to translate peer-reviewed dermatology studies (PubMed / <em>JAAD</em>) and U.S. FDA OTC Monograph labeling into clear, practical guides.
+              After seeing thousands of users quit topical liquid Minoxidil due to severe flaking, dryness, and inconsistent online advice, Charlie launched Minoxidil USA to translate peer-reviewed dermatology studies (PubMed / <em>JAAD</em>) and U.S. FDA-approved Drug Facts labeling into clear, practical guides.
             </p>
 
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-3">
@@ -132,6 +134,12 @@ export default function CharlieLinganAuthorPage() {
               >
                 Explore You Minox ↗
               </a>
+              <Link
+                href="/carlos-eden-lingan-borja/"
+                className="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl transition-colors"
+              >
+                Ownership &amp; E-E-A-T Disclosure &rarr;
+              </Link>
               <Link
                 href="/editorial-policy/"
                 className="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl transition-colors"
@@ -157,7 +165,7 @@ export default function CharlieLinganAuthorPage() {
               Evidence-First Sourcing
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Every clinical guide on Minoxidil USA cites primary peer-reviewed literature (PubMed / NIH) and official FDA OTC Monograph labeling—never unverified claims.
+              Every clinical guide on Minoxidil USA cites primary peer-reviewed literature (PubMed / NIH) and official FDA-approved Drug Facts labeling—never unverified claims.
             </p>
           </div>
           <div className="bg-slate-50 rounded-2xl p-5 border border-slate-200/70">

@@ -603,12 +603,12 @@
     },
     {
       "source": "/faq/:old(can-i-mix-minoxidil-daily-use|can-you-combine-minoxidil-daily-use|does-minoxidil-daily-use|how-long-should-minoxidil-daily-use|is-it-necessary-to-minoxidil-daily-use|is-it-normal-for-minoxidil-daily-use|is-it-okay-to-minoxidil-daily-use|should-minoxidil-be-minoxidil-daily-use|should-you-minoxidil-daily-use|what-happens-if-minoxidil-daily-use|what-is-minoxidil-daily-use|why-does-minoxidil-daily-use)/",
-      "destination": "/faq/minoxidil-daily-use/",
+      "destination": "/hair/how-to-apply-minoxidil/",
       "permanent": true
     },
     {
       "source": "/faq/:old(can-i-mix-minoxidil-daily-use|can-you-combine-minoxidil-daily-use|does-minoxidil-daily-use|how-long-should-minoxidil-daily-use|is-it-necessary-to-minoxidil-daily-use|is-it-normal-for-minoxidil-daily-use|is-it-okay-to-minoxidil-daily-use|should-minoxidil-be-minoxidil-daily-use|should-you-minoxidil-daily-use|what-happens-if-minoxidil-daily-use|what-is-minoxidil-daily-use|why-does-minoxidil-daily-use)",
-      "destination": "/faq/minoxidil-daily-use/",
+      "destination": "/hair/how-to-apply-minoxidil/",
       "permanent": true
     },
     {
@@ -633,12 +633,12 @@
     },
     {
       "source": "/faq/:old(can-i-mix-minoxidil-usage-frequency|can-minoxidil-cause-minoxidil-usage-frequency|can-you-minoxidil-usage-frequency|how-long-should-minoxidil-usage-frequency|how-often-can-minoxidil-usage-frequency|is-it-necessary-to-minoxidil-usage-frequency|is-it-okay-to-minoxidil-usage-frequency|should-minoxidil-be-minoxidil-usage-frequency|should-you-minoxidil-usage-frequency|what-is-minoxidil-usage-frequency|when-to-minoxidil-usage-frequency|where-to-apply-minoxidil-usage-frequency)/",
-      "destination": "/faq/minoxidil-usage-frequency/",
+      "destination": "/hair/how-often-to-apply-minoxidil/",
       "permanent": true
     },
     {
       "source": "/faq/:old(can-i-mix-minoxidil-usage-frequency|can-minoxidil-cause-minoxidil-usage-frequency|can-you-minoxidil-usage-frequency|how-long-should-minoxidil-usage-frequency|how-often-can-minoxidil-usage-frequency|is-it-necessary-to-minoxidil-usage-frequency|is-it-okay-to-minoxidil-usage-frequency|should-minoxidil-be-minoxidil-usage-frequency|should-you-minoxidil-usage-frequency|what-is-minoxidil-usage-frequency|when-to-minoxidil-usage-frequency|where-to-apply-minoxidil-usage-frequency)",
-      "destination": "/faq/minoxidil-usage-frequency/",
+      "destination": "/hair/how-often-to-apply-minoxidil/",
       "permanent": true
     },
     {
@@ -653,12 +653,12 @@
     },
     {
       "source": "/faq/:old(can-i-mix-what-happens-after-stopping-minoxidil|can-minoxidil-cause-what-happens-after-stopping-minoxidil|can-you-combine-what-happens-after-stopping-minoxidil|can-you-what-happens-after-stopping-minoxidil|do-you-need-what-happens-after-stopping-minoxidil|does-what-happens-after-stopping-minoxidil|how-long-should-what-happens-after-stopping-minoxidil|how-often-can-what-happens-after-stopping-minoxidil|is-it-necessary-to-what-happens-after-stopping-minoxidil|is-it-normal-for-what-happens-after-stopping-minoxidil|is-it-okay-to-what-happens-after-stopping-minoxidil|should-you-what-happens-after-stopping-minoxidil|what-happens-if-what-happens-after-stopping-minoxidil|what-is-what-happens-after-stopping-minoxidil|when-to-what-happens-after-stopping-minoxidil|where-to-apply-what-happens-after-stopping-minoxidil|why-does-what-happens-after-stopping-minoxidil|will-minoxidil-what-happens-after-stopping-minoxidil)/",
-      "destination": "/faq/what-happens-after-stopping-minoxidil/",
+      "destination": "/side-effects/what-happens-when-you-stop-minoxidil/",
       "permanent": true
     },
     {
       "source": "/faq/:old(can-i-mix-what-happens-after-stopping-minoxidil|can-minoxidil-cause-what-happens-after-stopping-minoxidil|can-you-combine-what-happens-after-stopping-minoxidil|can-you-what-happens-after-stopping-minoxidil|do-you-need-what-happens-after-stopping-minoxidil|does-what-happens-after-stopping-minoxidil|how-long-should-what-happens-after-stopping-minoxidil|how-often-can-what-happens-after-stopping-minoxidil|is-it-necessary-to-what-happens-after-stopping-minoxidil|is-it-normal-for-what-happens-after-stopping-minoxidil|is-it-okay-to-what-happens-after-stopping-minoxidil|should-you-what-happens-after-stopping-minoxidil|what-happens-if-what-happens-after-stopping-minoxidil|what-is-what-happens-after-stopping-minoxidil|when-to-what-happens-after-stopping-minoxidil|where-to-apply-what-happens-after-stopping-minoxidil|why-does-what-happens-after-stopping-minoxidil|will-minoxidil-what-happens-after-stopping-minoxidil)",
-      "destination": "/faq/what-happens-after-stopping-minoxidil/",
+      "destination": "/side-effects/what-happens-when-you-stop-minoxidil/",
       "permanent": true
     },
     {
@@ -673,12 +673,12 @@
     },
     {
       "source": "/faq/:old(can-i-mix-can-you-use-minoxidil|can-minoxidil-cause-can-you-use-minoxidil|does-can-you-use-minoxidil|how-long-should-can-you-use-minoxidil|how-often-can-can-you-use-minoxidil|is-it-necessary-to-can-you-use-minoxidil|is-it-normal-for-can-you-use-minoxidil|is-it-okay-to-can-you-use-minoxidil|should-minoxidil-be-can-you-use-minoxidil|what-to-do-if-can-you-use-minoxidil|where-to-apply-can-women-use-minoxidil|where-to-apply-can-you-use-minoxidil|why-does-can-you-use-minoxidil|will-minoxidil-can-you-use-minoxidil)/",
-      "destination": "/usage/how-to-use-minoxidil/",
+      "destination": "/hair/how-to-apply-minoxidil/",
       "permanent": true
     },
     {
       "source": "/faq/:old(can-i-mix-can-you-use-minoxidil|can-minoxidil-cause-can-you-use-minoxidil|does-can-you-use-minoxidil|how-long-should-can-you-use-minoxidil|how-often-can-can-you-use-minoxidil|is-it-necessary-to-can-you-use-minoxidil|is-it-normal-for-can-you-use-minoxidil|is-it-okay-to-can-you-use-minoxidil|should-minoxidil-be-can-you-use-minoxidil|what-to-do-if-can-you-use-minoxidil|where-to-apply-can-women-use-minoxidil|where-to-apply-can-you-use-minoxidil|why-does-can-you-use-minoxidil|will-minoxidil-can-you-use-minoxidil)",
-      "destination": "/usage/how-to-use-minoxidil/",
+      "destination": "/hair/how-to-apply-minoxidil/",
       "permanent": true
     },
     {
@@ -703,12 +703,12 @@
     },
     {
       "source": "/hair/:old(beginners-guide-to-best-way-to-use-minoxidil|can-best-way-to-use-minoxidil|can-i-combine-best-way-to-use-minoxidil|common-mistakes-with-best-way-to-use-minoxidil|does-best-way-to-use-minoxidil|how-to-use-best-way-to-use-minoxidil|is-it-safe-to-use-best-way-to-use-minoxidil|should-you-use-best-way-to-use-minoxidil|side-effects-of-best-way-to-use-minoxidil|top-tips-for-best-way-to-use-minoxidil)/",
-      "destination": "/hair/best-way-to-use-minoxidil/",
+      "destination": "/hair/how-to-apply-minoxidil/",
       "permanent": true
     },
     {
       "source": "/hair/:old(beginners-guide-to-best-way-to-use-minoxidil|can-best-way-to-use-minoxidil|can-i-combine-best-way-to-use-minoxidil|common-mistakes-with-best-way-to-use-minoxidil|does-best-way-to-use-minoxidil|how-to-use-best-way-to-use-minoxidil|is-it-safe-to-use-best-way-to-use-minoxidil|should-you-use-best-way-to-use-minoxidil|side-effects-of-best-way-to-use-minoxidil|top-tips-for-best-way-to-use-minoxidil)",
-      "destination": "/hair/best-way-to-use-minoxidil/",
+      "destination": "/hair/how-to-apply-minoxidil/",
       "permanent": true
     },
     {
@@ -813,22 +813,22 @@
     },
     {
       "source": "/hair/:old(beginners-guide-to-minoxidil-results|side-effects-of-minoxidil-results|top-tips-for-minoxidil-results|ultimate-guide-to-minoxidil-results|ultimate-guide-to-minoxidil-success-stories|user-reviews-on-minoxidil-results|when-to-apply-minoxidil-results)/",
-      "destination": "/hair/minoxidil-results/",
+      "destination": "/reviews/real-life-results-from-minoxidil-before-and-after/",
       "permanent": true
     },
     {
       "source": "/hair/:old(beginners-guide-to-minoxidil-results|side-effects-of-minoxidil-results|top-tips-for-minoxidil-results|ultimate-guide-to-minoxidil-results|ultimate-guide-to-minoxidil-success-stories|user-reviews-on-minoxidil-results|when-to-apply-minoxidil-results)",
-      "destination": "/hair/minoxidil-results/",
+      "destination": "/reviews/real-life-results-from-minoxidil-before-and-after/",
       "permanent": true
     },
     {
       "source": "/hair/:old(can-i-combine-minoxidil-routine|can-minoxidil-routine|common-mistakes-with-minoxidil-routine|complete-review-of-minoxidil-benefits|complete-review-of-minoxidil-routine|does-how-long-does-minoxidil-take|how-long-does-minoxidil-routine|how-to-use-minoxidil-routine|should-you-use-minoxidil-routine|user-reviews-on-minoxidil-routine)/",
-      "destination": "/hair/minoxidil-routine/",
+      "destination": "/hair/how-to-apply-minoxidil/",
       "permanent": true
     },
     {
       "source": "/hair/:old(can-i-combine-minoxidil-routine|can-minoxidil-routine|common-mistakes-with-minoxidil-routine|complete-review-of-minoxidil-benefits|complete-review-of-minoxidil-routine|does-how-long-does-minoxidil-take|how-long-does-minoxidil-routine|how-to-use-minoxidil-routine|should-you-use-minoxidil-routine|user-reviews-on-minoxidil-routine)",
-      "destination": "/hair/minoxidil-routine/",
+      "destination": "/hair/how-to-apply-minoxidil/",
       "permanent": true
     },
     {
@@ -923,12 +923,12 @@
     },
     {
       "source": "/reviews/:old(detailed-look-at-minoxidil-foam-review|real-experiences-with-minoxidil-foam-review)/",
-      "destination": "/reviews/minoxidil-foam-review/",
+      "destination": "/hair/best-minoxidil-foam/",
       "permanent": true
     },
     {
       "source": "/reviews/:old(detailed-look-at-minoxidil-foam-review|real-experiences-with-minoxidil-foam-review)",
-      "destination": "/reviews/minoxidil-foam-review/",
+      "destination": "/hair/best-minoxidil-foam/",
       "permanent": true
     },
     {
@@ -943,12 +943,12 @@
     },
     {
       "source": "/reviews/:old(is-it-worth-buying-minoxidil-results-review|real-life-results-from-rogaine-minoxidil-review|what-to-expect-from-kirkland-minoxidil-review|what-to-expect-from-minoxidil-results-review|what-users-say-about-kirkland-minoxidil-review)/",
-      "destination": "/reviews/minoxidil-results-review/",
+      "destination": "/reviews/real-life-results-from-minoxidil-before-and-after/",
       "permanent": true
     },
     {
       "source": "/reviews/:old(is-it-worth-buying-minoxidil-results-review|real-life-results-from-rogaine-minoxidil-review|what-to-expect-from-kirkland-minoxidil-review|what-to-expect-from-minoxidil-results-review|what-users-say-about-kirkland-minoxidil-review)",
-      "destination": "/reviews/minoxidil-results-review/",
+      "destination": "/reviews/real-life-results-from-minoxidil-before-and-after/",
       "permanent": true
     },
     {
@@ -993,12 +993,12 @@
     },
     {
       "source": "/reviews/:old(customer-feedback-on-real-results-with-minoxidil|what-to-expect-from-real-results-with-minoxidil)/",
-      "destination": "/reviews/real-results-with-minoxidil/",
+      "destination": "/reviews/real-life-results-from-minoxidil-before-and-after/",
       "permanent": true
     },
     {
       "source": "/reviews/:old(customer-feedback-on-real-results-with-minoxidil|what-to-expect-from-real-results-with-minoxidil)",
-      "destination": "/reviews/real-results-with-minoxidil/",
+      "destination": "/reviews/real-life-results-from-minoxidil-before-and-after/",
       "permanent": true
     },
     {
@@ -1133,12 +1133,12 @@
     },
     {
       "source": "/side-effects/:old(can-you-reduce-does-minoxidil-cause-hair-shedding|common-symptoms-of-does-minoxidil-cause-hair-shedding|expert-advice-on-does-minoxidil-cause-hair-shedding|hidden-risks-of-does-minoxidil-cause-hair-shedding|how-to-treat-does-minoxidil-cause-hair-shedding|managing-does-minoxidil-cause-hair-shedding|risks-associated-with-can-minoxidil-cause-rashes|risks-associated-with-does-minoxidil-cause-hair-shedding|safe-ways-to-use-does-minoxidil-cause-hair-shedding|side-effects-of-using-does-minoxidil-cause-hair-shedding|top-signs-of-does-minoxidil-cause-hair-shedding|top-signs-of-minoxidil-shedding-phase|what-causes-does-minoxidil-cause-hair-shedding)/",
-      "destination": "/side-effects/does-minoxidil-cause-hair-shedding/",
+      "destination": "/science/minoxidil-and-hair-shedding-phase/",
       "permanent": true
     },
     {
       "source": "/side-effects/:old(can-you-reduce-does-minoxidil-cause-hair-shedding|common-symptoms-of-does-minoxidil-cause-hair-shedding|expert-advice-on-does-minoxidil-cause-hair-shedding|hidden-risks-of-does-minoxidil-cause-hair-shedding|how-to-treat-does-minoxidil-cause-hair-shedding|managing-does-minoxidil-cause-hair-shedding|risks-associated-with-can-minoxidil-cause-rashes|risks-associated-with-does-minoxidil-cause-hair-shedding|safe-ways-to-use-does-minoxidil-cause-hair-shedding|side-effects-of-using-does-minoxidil-cause-hair-shedding|top-signs-of-does-minoxidil-cause-hair-shedding|top-signs-of-minoxidil-shedding-phase|what-causes-does-minoxidil-cause-hair-shedding)",
-      "destination": "/side-effects/does-minoxidil-cause-hair-shedding/",
+      "destination": "/science/minoxidil-and-hair-shedding-phase/",
       "permanent": true
     },
     {
@@ -1253,12 +1253,12 @@
     },
     {
       "source": "/side-effects/:old(common-symptoms-of-minoxidil-shedding-phase|expert-advice-on-minoxidil-shedding-phase|managing-minoxidil-shedding-phase|risks-associated-with-minoxidil-shedding-phase|should-you-worry-about-minoxidil-shedding-phase|understanding-minoxidil-shedding-phase|what-to-do-about-minoxidil-shedding-phase)/",
-      "destination": "/side-effects/minoxidil-shedding-phase/",
+      "destination": "/science/minoxidil-and-hair-shedding-phase/",
       "permanent": true
     },
     {
       "source": "/side-effects/:old(common-symptoms-of-minoxidil-shedding-phase|expert-advice-on-minoxidil-shedding-phase|managing-minoxidil-shedding-phase|risks-associated-with-minoxidil-shedding-phase|should-you-worry-about-minoxidil-shedding-phase|understanding-minoxidil-shedding-phase|what-to-do-about-minoxidil-shedding-phase)",
-      "destination": "/side-effects/minoxidil-shedding-phase/",
+      "destination": "/science/minoxidil-and-hair-shedding-phase/",
       "permanent": true
     },
     {
@@ -1333,12 +1333,12 @@
     },
     {
       "source": "/usage/:old(can-you-skip-minoxidil-usage-frequency|minoxidil-usage-explained-minoxidil-usage-frequency|should-you-apply-minoxidil-usage-frequency)/",
-      "destination": "/faq/minoxidil-usage-frequency/",
+      "destination": "/hair/how-often-to-apply-minoxidil/",
       "permanent": true
     },
     {
       "source": "/usage/:old(can-you-skip-minoxidil-usage-frequency|minoxidil-usage-explained-minoxidil-usage-frequency|should-you-apply-minoxidil-usage-frequency)",
-      "destination": "/faq/minoxidil-usage-frequency/",
+      "destination": "/hair/how-often-to-apply-minoxidil/",
       "permanent": true
     },
     {
@@ -1403,22 +1403,22 @@
     },
     {
       "source": "/usage/:old(beginners-guide-to-how-to-use-minoxidil|can-you-apply-how-to-use-minoxidil|mistakes-to-avoid-with-how-to-use-minoxidil|should-you-apply-how-long-to-use-minoxidil|should-you-apply-how-to-use-minoxidil)/",
-      "destination": "/usage/how-to-use-minoxidil/",
+      "destination": "/hair/how-to-apply-minoxidil/",
       "permanent": true
     },
     {
       "source": "/usage/:old(beginners-guide-to-how-to-use-minoxidil|can-you-apply-how-to-use-minoxidil|mistakes-to-avoid-with-how-to-use-minoxidil|should-you-apply-how-long-to-use-minoxidil|should-you-apply-how-to-use-minoxidil)",
-      "destination": "/usage/how-to-use-minoxidil/",
+      "destination": "/hair/how-to-apply-minoxidil/",
       "permanent": true
     },
     {
       "source": "/usage/:old(beginners-guide-to-can-i-apply-minoxidil-twice-a-day|complete-guide-to-can-i-apply-minoxidil-twice-a-day|correct-way-to-apply-can-i-apply-minoxidil-twice-a-day|instructions-for-using-can-i-apply-minoxidil-twice-a-day|is-it-okay-to-use-can-i-apply-minoxidil-twice-a-day|proper-technique-for-can-i-apply-minoxidil-twice-a-day|what-to-avoid-when-using-can-i-apply-minoxidil-twice-a-day)/",
-      "destination": "/usage/i-apply-minoxidil-twice-a-day/",
+      "destination": "/hair/how-often-to-apply-minoxidil/",
       "permanent": true
     },
     {
       "source": "/usage/:old(beginners-guide-to-can-i-apply-minoxidil-twice-a-day|complete-guide-to-can-i-apply-minoxidil-twice-a-day|correct-way-to-apply-can-i-apply-minoxidil-twice-a-day|instructions-for-using-can-i-apply-minoxidil-twice-a-day|is-it-okay-to-use-can-i-apply-minoxidil-twice-a-day|proper-technique-for-can-i-apply-minoxidil-twice-a-day|what-to-avoid-when-using-can-i-apply-minoxidil-twice-a-day)",
-      "destination": "/usage/i-apply-minoxidil-twice-a-day/",
+      "destination": "/hair/how-often-to-apply-minoxidil/",
       "permanent": true
     },
     {
@@ -1433,12 +1433,12 @@
     },
     {
       "source": "/usage/:old(can-you-skip-minoxidil-daily-routine|complete-guide-to-minoxidil-daily-routine|complete-guide-to-minoxidil-dosage-instructions)/",
-      "destination": "/usage/minoxidil-daily-routine/",
+      "destination": "/hair/how-to-apply-minoxidil/",
       "permanent": true
     },
     {
       "source": "/usage/:old(can-you-skip-minoxidil-daily-routine|complete-guide-to-minoxidil-daily-routine|complete-guide-to-minoxidil-dosage-instructions)",
-      "destination": "/usage/minoxidil-daily-routine/",
+      "destination": "/hair/how-to-apply-minoxidil/",
       "permanent": true
     },
     {
@@ -1683,12 +1683,12 @@
     },
     {
       "source": "/women/:old(benefits-of-using-minoxidil-for-womens-eyebrows|expert-advice-on-minoxidil-for-womens-eyebrows|how-to-use-minoxidil-for-womens-eyebrows|proper-use-of-minoxidil-for-womens-eyebrows|side-effects-of-minoxidil-for-womens-eyebrows|top-tips-for-minoxidil-for-womens-eyebrows|what-women-should-know-about-minoxidil-for-womens-eyebrows|when-should-minoxidil-for-womens-eyebrows|why-choose-minoxidil-for-womens-eyebrows)/",
-      "destination": "/women/minoxidil-for-womens-eyebrows/",
+      "destination": "/women/minoxidil-eyebrow-regrowth-women/",
       "permanent": true
     },
     {
       "source": "/women/:old(benefits-of-using-minoxidil-for-womens-eyebrows|expert-advice-on-minoxidil-for-womens-eyebrows|how-to-use-minoxidil-for-womens-eyebrows|proper-use-of-minoxidil-for-womens-eyebrows|side-effects-of-minoxidil-for-womens-eyebrows|top-tips-for-minoxidil-for-womens-eyebrows|what-women-should-know-about-minoxidil-for-womens-eyebrows|when-should-minoxidil-for-womens-eyebrows|why-choose-minoxidil-for-womens-eyebrows)",
-      "destination": "/women/minoxidil-for-womens-eyebrows/",
+      "destination": "/women/minoxidil-eyebrow-regrowth-women/",
       "permanent": true
     },
     {
@@ -1709,6 +1709,326 @@
     {
       "source": "/women/:old(can-you-use-women-minoxidil-application-tips|complete-guide-to-women-minoxidil-application-tips|how-to-use-women-minoxidil-application-tips|is-it-safe-for-women-minoxidil-application-tips|proper-use-of-women-minoxidil-application-tips|side-effects-of-women-minoxidil-application-tips|treatment-options-for-women-minoxidil-application-tips|when-should-women-minoxidil-application-tips|why-choose-women-minoxidil-application-tips)",
       "destination": "/women/women-minoxidil-application-tips/",
+      "permanent": true
+    },
+    {
+      "source": "/side-effects/minoxidil-shedding-phase/",
+      "destination": "/science/minoxidil-and-hair-shedding-phase/",
+      "permanent": true
+    },
+    {
+      "source": "/side-effects/minoxidil-shedding-phase",
+      "destination": "/science/minoxidil-and-hair-shedding-phase/",
+      "permanent": true
+    },
+    {
+      "source": "/side-effects/does-minoxidil-cause-hair-shedding/",
+      "destination": "/science/minoxidil-and-hair-shedding-phase/",
+      "permanent": true
+    },
+    {
+      "source": "/side-effects/does-minoxidil-cause-hair-shedding",
+      "destination": "/science/minoxidil-and-hair-shedding-phase/",
+      "permanent": true
+    },
+    {
+      "source": "/usage/how-to-use-minoxidil/",
+      "destination": "/hair/how-to-apply-minoxidil/",
+      "permanent": true
+    },
+    {
+      "source": "/usage/how-to-use-minoxidil",
+      "destination": "/hair/how-to-apply-minoxidil/",
+      "permanent": true
+    },
+    {
+      "source": "/hair/best-way-to-use-minoxidil/",
+      "destination": "/hair/how-to-apply-minoxidil/",
+      "permanent": true
+    },
+    {
+      "source": "/hair/best-way-to-use-minoxidil",
+      "destination": "/hair/how-to-apply-minoxidil/",
+      "permanent": true
+    },
+    {
+      "source": "/hair/minoxidil-routine/",
+      "destination": "/hair/how-to-apply-minoxidil/",
+      "permanent": true
+    },
+    {
+      "source": "/hair/minoxidil-routine",
+      "destination": "/hair/how-to-apply-minoxidil/",
+      "permanent": true
+    },
+    {
+      "source": "/usage/minoxidil-daily-routine/",
+      "destination": "/hair/how-to-apply-minoxidil/",
+      "permanent": true
+    },
+    {
+      "source": "/usage/minoxidil-daily-routine",
+      "destination": "/hair/how-to-apply-minoxidil/",
+      "permanent": true
+    },
+    {
+      "source": "/faq/minoxidil-daily-use/",
+      "destination": "/hair/how-to-apply-minoxidil/",
+      "permanent": true
+    },
+    {
+      "source": "/faq/minoxidil-daily-use",
+      "destination": "/hair/how-to-apply-minoxidil/",
+      "permanent": true
+    },
+    {
+      "source": "/faq/can-you-wash-face-or-workout-after-applying-minoxidil/",
+      "destination": "/hair/how-to-apply-minoxidil/",
+      "permanent": true
+    },
+    {
+      "source": "/faq/can-you-wash-face-or-workout-after-applying-minoxidil",
+      "destination": "/hair/how-to-apply-minoxidil/",
+      "permanent": true
+    },
+    {
+      "source": "/faq/minoxidil-usage-frequency/",
+      "destination": "/hair/how-often-to-apply-minoxidil/",
+      "permanent": true
+    },
+    {
+      "source": "/faq/minoxidil-usage-frequency",
+      "destination": "/hair/how-often-to-apply-minoxidil/",
+      "permanent": true
+    },
+    {
+      "source": "/usage/i-apply-minoxidil-twice-a-day/",
+      "destination": "/hair/how-often-to-apply-minoxidil/",
+      "permanent": true
+    },
+    {
+      "source": "/usage/i-apply-minoxidil-twice-a-day",
+      "destination": "/hair/how-often-to-apply-minoxidil/",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/best-minoxidil-foam-review/",
+      "destination": "/hair/best-minoxidil-foam/",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/best-minoxidil-foam-review",
+      "destination": "/hair/best-minoxidil-foam/",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/minoxidil-foam-review/",
+      "destination": "/hair/best-minoxidil-foam/",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/minoxidil-foam-review",
+      "destination": "/hair/best-minoxidil-foam/",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/top-minoxidil-foam-review/",
+      "destination": "/hair/best-minoxidil-foam/",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/top-minoxidil-foam-review",
+      "destination": "/hair/best-minoxidil-foam/",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/top-minoxidil-for-women-reviews/",
+      "destination": "/hair/best-minoxidil-for-women/",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/top-minoxidil-for-women-reviews",
+      "destination": "/hair/best-minoxidil-for-women/",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/comparison-and-review-of-minoxidil-for-women-reviews/",
+      "destination": "/hair/best-minoxidil-for-women/",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/comparison-and-review-of-minoxidil-for-women-reviews",
+      "destination": "/hair/best-minoxidil-for-women/",
+      "permanent": true
+    },
+    {
+      "source": "/women/minoxidil-for-womens-eyebrows/",
+      "destination": "/women/minoxidil-eyebrow-regrowth-women/",
+      "permanent": true
+    },
+    {
+      "source": "/women/minoxidil-for-womens-eyebrows",
+      "destination": "/women/minoxidil-eyebrow-regrowth-women/",
+      "permanent": true
+    },
+    {
+      "source": "/comparison/cream-based-minoxidil-vs-liquid-and-foam-complete-comparison/",
+      "destination": "/comparison/minoxidil-foam-vs-liquid/",
+      "permanent": true
+    },
+    {
+      "source": "/comparison/cream-based-minoxidil-vs-liquid-and-foam-complete-comparison",
+      "destination": "/comparison/minoxidil-foam-vs-liquid/",
+      "permanent": true
+    },
+    {
+      "source": "/comparison/cream-gel-minoxidil-vs-us-liquid-and-foam-brands-global-review/",
+      "destination": "/comparison/minoxidil-foam-vs-liquid/",
+      "permanent": true
+    },
+    {
+      "source": "/comparison/cream-gel-minoxidil-vs-us-liquid-and-foam-brands-global-review",
+      "destination": "/comparison/minoxidil-foam-vs-liquid/",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/you-minox-cream-review-why-users-switch-from-liquid/",
+      "destination": "/comparison/minoxidil-foam-vs-liquid/",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/you-minox-cream-review-why-users-switch-from-liquid",
+      "destination": "/comparison/minoxidil-foam-vs-liquid/",
+      "permanent": true
+    },
+    {
+      "source": "/faq/what-happens-after-stopping-minoxidil/",
+      "destination": "/side-effects/what-happens-when-you-stop-minoxidil/",
+      "permanent": true
+    },
+    {
+      "source": "/faq/what-happens-after-stopping-minoxidil",
+      "destination": "/side-effects/what-happens-when-you-stop-minoxidil/",
+      "permanent": true
+    },
+    {
+      "source": "/science/why-minoxidil-absorption-in-scalp/",
+      "destination": "/science/minoxidil-absorption-in-scalp/",
+      "permanent": true
+    },
+    {
+      "source": "/science/why-minoxidil-absorption-in-scalp",
+      "destination": "/science/minoxidil-absorption-in-scalp/",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/real-results-with-minoxidil/",
+      "destination": "/reviews/real-life-results-from-minoxidil-before-and-after/",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/real-results-with-minoxidil",
+      "destination": "/reviews/real-life-results-from-minoxidil-before-and-after/",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/minoxidil-results-review/",
+      "destination": "/reviews/real-life-results-from-minoxidil-before-and-after/",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/minoxidil-results-review",
+      "destination": "/reviews/real-life-results-from-minoxidil-before-and-after/",
+      "permanent": true
+    },
+    {
+      "source": "/hair/minoxidil-results/",
+      "destination": "/reviews/real-life-results-from-minoxidil-before-and-after/",
+      "permanent": true
+    },
+    {
+      "source": "/hair/minoxidil-results",
+      "destination": "/reviews/real-life-results-from-minoxidil-before-and-after/",
+      "permanent": true
+    },
+    {
+      "source": "/usage/derma-roller-microneedling-and-minoxidil-routine-wait-times/",
+      "destination": "/comparison/minoxidil-vs-derma-roller/",
+      "permanent": true
+    },
+    {
+      "source": "/usage/derma-roller-microneedling-and-minoxidil-routine-wait-times",
+      "destination": "/comparison/minoxidil-vs-derma-roller/",
+      "permanent": true
+    },
+    {
+      "source": "/comparison/international-minoxidil-standards-fda-otc-vs-latin-american-dermo-cosmetics/",
+      "destination": "/comparison/rogaine-vs-generic-minoxidil/",
+      "permanent": true
+    },
+    {
+      "source": "/comparison/international-minoxidil-standards-fda-otc-vs-latin-american-dermo-cosmetics",
+      "destination": "/comparison/rogaine-vs-generic-minoxidil/",
+      "permanent": true
+    },
+    {
+      "source": "/side-effects/how-to-stop-minoxidil-scalp-and-beard-flaking-dryness/",
+      "destination": "/side-effects/minoxidil-and-dry-skin/",
+      "permanent": true
+    },
+    {
+      "source": "/side-effects/how-to-stop-minoxidil-scalp-and-beard-flaking-dryness",
+      "destination": "/side-effects/minoxidil-and-dry-skin/",
+      "permanent": true
+    },
+    {
+      "source": "/women/gentle-minoxidil-routine-for-women-with-sensitive-scalps/",
+      "destination": "/women/hair-care-routine-with-minoxidil-for-women/",
+      "permanent": true
+    },
+    {
+      "source": "/women/gentle-minoxidil-routine-for-women-with-sensitive-scalps",
+      "destination": "/women/hair-care-routine-with-minoxidil-for-women/",
+      "permanent": true
+    },
+    {
+      "source": "/beard/are-minoxidil-beard-gains-permanent-how-to-transition-off/",
+      "destination": "/beard/stopping-minoxidil-beard/",
+      "permanent": true
+    },
+    {
+      "source": "/beard/are-minoxidil-beard-gains-permanent-how-to-transition-off",
+      "destination": "/beard/stopping-minoxidil-beard/",
+      "permanent": true
+    },
+    {
+      "source": "/beard/barbershop-beard-trimming-guide-while-using-minoxidil/",
+      "destination": "/beard/beard-care-routine/",
+      "permanent": true
+    },
+    {
+      "source": "/beard/barbershop-beard-trimming-guide-while-using-minoxidil",
+      "destination": "/beard/beard-care-routine/",
+      "permanent": true
+    },
+    {
+      "source": "/beard/post-shave-and-razor-lineup-skincare-routine-for-minoxidil-users/",
+      "destination": "/beard/beard-care-routine/",
+      "permanent": true
+    },
+    {
+      "source": "/beard/post-shave-and-razor-lineup-skincare-routine-for-minoxidil-users",
+      "destination": "/beard/beard-care-routine/",
+      "permanent": true
+    },
+    {
+      "source": "/beard/how-to-fix-patchy-cheeks-with-minoxidil-and-strategic-barber-styling/",
+      "destination": "/beard/how-to-fill-patchy-beard-with-cream-minoxidil-timeline/",
+      "permanent": true
+    },
+    {
+      "source": "/beard/how-to-fix-patchy-cheeks-with-minoxidil-and-strategic-barber-styling",
+      "destination": "/beard/how-to-fill-patchy-beard-with-cream-minoxidil-timeline/",
       "permanent": true
     }
   ],

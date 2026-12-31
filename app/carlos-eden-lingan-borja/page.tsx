@@ -37,11 +37,17 @@ export default function CarlosEdenLinganBorjaPage() {
     inLanguage: 'en-US',
     mainEntity: {
       '@type': 'Person',
+      '@id': 'https://minoxidil-usa.com/author/charlie-lingan/#person',
       name: 'Carlos Eden Lingan Borja',
       alternateName: 'Charlie Lingan',
       email: 'info@charlielingan.com',
-      url: 'https://charlielingan.com',
-      sameAs: ['https://charlielingan.com'],
+      url: 'https://minoxidil-usa.com/author/charlie-lingan/',
+      sameAs: [
+        'https://minoxidil-usa.com/author/charlie-lingan/',
+        'https://charlielingan.com/en',
+        'https://charlielingan.com/es',
+        'https://youminox.com/',
+      ],
       jobTitle: 'Founder, Legal Owner, and Editorial Director of Minoxidil-USA.com',
       image: 'https://minoxidil-usa.com/images/brand/charlie-lingan.webp',
     },
@@ -137,7 +143,13 @@ export default function CarlosEdenLinganBorjaPage() {
           <p className="text-slate-700 leading-relaxed text-base sm:text-lg">
             <strong>minoxidil-usa.com</strong> is wholly owned and operated by{' '}
             <strong>
-              CARLOS EDEN LINGAN BORJA, better known as Charlie Lingan
+              CARLOS EDEN LINGAN BORJA, better known as{' '}
+              <Link
+                href="/author/charlie-lingan/"
+                className="text-primary-700 hover:text-primary-900 underline"
+              >
+                Charlie Lingan
+              </Link>
             </strong>
             , who serves as the site&apos;s founder, legal proprietor, and editorial
             director. Every clinical guide, formulation comparison, and safety overview
@@ -164,7 +176,7 @@ export default function CarlosEdenLinganBorjaPage() {
             forum claims, misleading before-and-after expectations, and poor guidance on
             how carrier vehicles affect skin tolerance.{' '}
             <strong>minoxidil-usa.com</strong> was built to organize peer-reviewed
-            dermatology trials, FDA OTC monograph guidance, and practical usage data into
+            dermatology trials, FDA-approved Drug Facts guidance, and practical usage data into
             readable guides covering foam, liquid, and cream-based Minoxidil formulas for
             both scalp hair and facial beard density.
           </p>

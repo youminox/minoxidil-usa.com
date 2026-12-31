@@ -5,7 +5,7 @@
   "category": "side-effects",
   "categoryName": "Side Effects",
   "date": "2025-12-03",
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2025-12-03",
   "readingTime": 6,
   "excerpt": "Minoxidil, a popular medication used for hair regrowth, is generally well-tolerated, but some users report experiencing dizziness as a side effect.",
   "featuredImage": "/images/posts/dizziness-after-using-minoxidil.webp",
@@ -71,10 +71,10 @@
   },
   "references": [
     {
-      "title": "FDA OTC Drug Monograph & Labeling for Topical Minoxidil (2% and 5%)",
-      "source": "U.S. Food and Drug Administration (FDA)",
-      "year": "2024",
-      "url": "https://www.accessdata.fda.gov/scripts/cder/daf/"
+      "title": "Minoxidil — StatPearls Clinical Monograph",
+      "source": "NCBI Bookshelf (NLM/NIH)",
+      "year": "2023",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK482378/"
     },
     {
       "title": "Minoxidil and its use in hair disorders: a review",

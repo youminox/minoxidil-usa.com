@@ -10,6 +10,15 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://minoxidil-usa.com/about/',
   },
+  openGraph: {
+    title: 'About Minoxidil USA — Mission, Standards & Team',
+    description:
+      'Learn about Minoxidil-USA.com, our evidence-based hair and beard regrowth library powered by You Minox, and how we verify every clinical guide.',
+    url: 'https://minoxidil-usa.com/about/',
+    type: 'website',
+    locale: 'en_US',
+    siteName: 'Minoxidil USA',
+  },
 };
 
 export default function AboutPage() {
@@ -61,7 +70,7 @@ export default function AboutPage() {
 
           <h2>Why We Built This Resource</h2>
           <p>
-            Hair loss and patchy beard advice online is flooded with conflicting myths, exaggerations about natural oils, and dangerous dosing shortcuts (like applying liquid Minoxidil immediately after deep microneedling or refrigerating bottles). We created Minoxidil USA to ground every practical question in primary dermatology trials indexed on <strong>PubMed / NIH</strong> and official <strong>U.S. FDA OTC Monograph</strong> labeling.
+            Hair loss and patchy beard advice online is flooded with conflicting myths, exaggerations about natural oils, and dangerous dosing shortcuts (like applying liquid Minoxidil immediately after deep microneedling or refrigerating bottles). We created Minoxidil USA to ground every practical question in primary dermatology trials indexed on <strong>PubMed / NIH</strong> and official <strong>U.S. FDA-approved Drug Facts</strong> labeling.
           </p>
 
           <h2>Founder &amp; Brand Relationship</h2>

@@ -98,6 +98,25 @@ export default function MinoxidilUsaChatWidget() {
       // ignore
     }
 
+    try {
+      const cachedCfg = sessionStorage.getItem('mxusa_chat_cfg_v1');
+      if (cachedCfg) {
+        const parsed = JSON.parse(cachedCfg);
+        if (typeof parsed?.is_enabled === 'boolean') {
+          setIsEnabled(parsed.is_enabled);
+        }
+        if (parsed?.welcome_message) {
+          setWelcomeMessage(parsed.welcome_message);
+        }
+        return () => {
+          if (t1) clearTimeout(t1);
+          if (t2) clearTimeout(t2);
+        };
+      }
+    } catch {
+      // ignore storage errors
+    }
+
     fetch(CHAT_ENDPOINT, { method: 'GET' })
       .then((r) => r.json())
       .then((data) => {
@@ -106,6 +125,17 @@ export default function MinoxidilUsaChatWidget() {
         }
         if (data?.welcome_message) {
           setWelcomeMessage(data.welcome_message);
+        }
+        try {
+          sessionStorage.setItem(
+            'mxusa_chat_cfg_v1',
+            JSON.stringify({
+              is_enabled: data?.is_enabled,
+              welcome_message: data?.welcome_message,
+            })
+          );
+        } catch {
+          // ignore
         }
       })
       .catch(() => {
@@ -240,7 +270,7 @@ export default function MinoxidilUsaChatWidget() {
           id: 'a-err-' + Date.now(),
           role: 'assistant',
           content:
-            'We experienced a brief connection delay. You can browse all 1,267+ clinical guides on [Minoxidil USA](https://minoxidil-usa.com/) or visit [YouMinox.com](https://youminox.com/).',
+            'We experienced a brief connection delay. You can browse all 150+ evidence-based guides on [Minoxidil USA](https://minoxidil-usa.com/) or visit [YouMinox.com](https://youminox.com/).',
           suggestedOptions: ['Try again'],
           createdAt: new Date().toISOString(),
         };
@@ -370,7 +400,7 @@ export default function MinoxidilUsaChatWidget() {
       : null;
 
   return (
-    <div className="fixed bottom-5 right-4 md:bottom-6 md:right-6 z-50 flex flex-col items-end">
+    <div className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-40 flex flex-col items-end">
       {/* Chat Modal Window */}
       {isOpen && (
         <div
@@ -406,7 +436,7 @@ export default function MinoxidilUsaChatWidget() {
                   </span>
                 </div>
                 <p className="text-xs text-emerald-100 truncate mt-0.5">
-                  1,267+ Clinical Guides &bull; Powered by You Minox
+                  150+ Evidence-Based Guides &bull; Powered by You Minox
                 </p>
               </div>
             </div>

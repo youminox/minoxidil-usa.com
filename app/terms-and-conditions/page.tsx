@@ -10,6 +10,14 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://minoxidil-usa.com/terms-and-conditions/',
   },
+  openGraph: {
+    title: 'Terms and Conditions | Minoxidil USA',
+    description: 'Terms and Conditions for using Minoxidil USA (minoxidil-usa.com).',
+    url: 'https://minoxidil-usa.com/terms-and-conditions/',
+    type: 'website',
+    locale: 'en_US',
+    siteName: 'Minoxidil USA',
+  },
 };
 
 export default function TermsAndConditionsPage() {

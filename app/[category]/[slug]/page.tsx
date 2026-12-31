@@ -9,6 +9,48 @@ import AdSenseUnit from '@/components/AdSenseUnit';
 import AmazonAffiliateBox from '@/components/AmazonAffiliateBox';
 import { getAmazonContextForArticle } from '@/lib/amazon';
 
+const TOPIC_STOPWORDS = new Set([
+  'minoxidil',
+  'the',
+  'and',
+  'for',
+  'with',
+  'how',
+  'what',
+  'why',
+  'can',
+  'you',
+  'use',
+  'using',
+  'guide',
+  'complete',
+  'clinical',
+  'review',
+  'reviews',
+  'best',
+  'top',
+  'from',
+  'does',
+  'your',
+  'into',
+  'that',
+  'this',
+  'about',
+  'should',
+  'will',
+  'when',
+  'more',
+]);
+
+function tokenizeTopic(text: string): Set<string> {
+  const words = text
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, ' ')
+    .split(/[\s-]+/)
+    .filter((w) => w.length >= 3 && !TOPIC_STOPWORDS.has(w));
+  return new Set(words);
+}
+
 export async function generateStaticParams() {
   const filePath = path.join(process.cwd(), 'content', 'index.json');
   if (!fs.existsSync(filePath)) return [];
@@ -19,69 +61,6 @@ export async function generateStaticParams() {
     slug: post.slug,
   }));
 }
-
-const CTR_METADATA_OVERRIDES: Record<string, { title: string; description: string }> = {
-  'head-to-head-comparison-foam-vs-liquid-minoxidil': {
-    title: 'Minoxidil Foam vs. Liquid (2026): Absorption, Irritation & Results',
-    description:
-      'Clinical comparison of 5% Minoxidil foam vs. liquid: regrowth efficacy, propylene glycol scalp irritation, drying speed, beard use, and cost per month.',
-  },
-  'best-minoxidil-liquid-vs-foam': {
-    title: 'Liquid vs. Foam Minoxidil for Hair Regrowth: Which Works Faster?',
-    description:
-      'Should you pick Minoxidil liquid or foam for thinning hair? Compare follicle penetration, greasy residue, shedding timelines, and PG-free cream options.',
-  },
-  'which-gives-better-results-rogaine-foam-vs-liquid': {
-    title: 'Rogaine Foam vs. Liquid Results: 4-Month Clinical Regrowth Data',
-    description:
-      'Does Rogaine 5% foam or liquid regrow more hair? Review FDA clinical trial percentages, daily drying times, flaking rates, and cost differences.',
-  },
-  'key-differences-between-rogaine-foam-vs-liquid': {
-    title: '5 Key Differences Between Rogaine Foam & Liquid (Before You Buy)',
-    description:
-      'Compare Rogaine 5% foam vs. liquid side by side: vehicle ingredients (propylene glycol vs. foam), application precision for long hair, and itch relief.',
-  },
-  'head-to-head-comparison-rogaine-foam-vs-liquid': {
-    title: 'Rogaine Foam vs. Liquid: Drying Time, Cost & Shedding Compared',
-    description:
-      'Head-to-head breakdown of Rogaine foam and liquid 5% solutions: morning styling convenience, dropper accuracy, scalp dryness, and generic alternatives.',
-  },
-  'why-choose-rogaine-foam-vs-liquid': {
-    title: 'When to Choose Minoxidil Foam Over Liquid (Sensitive Scalp Guide)',
-    description:
-      'Experiencing dandruff or itch from liquid Minoxidil? Learn why propylene-glycol-free 5% foam and cream formulas cut irritation without losing regrowth.',
-  },
-  'which-one-should-you-use-minoxidil-vs-rosemary-oil': {
-    title: 'Minoxidil vs. Rosemary Oil: What 6-Month Clinical Trials Show',
-    description:
-      'Can rosemary oil really match 5% Minoxidil? We break down the 2015 Panahi trial, 2% vs. 5% dosing flaws, and realistic hair regrowth expectations.',
-  },
-  'key-differences-between-minoxidil-vs-rosemary-oil': {
-    title: 'Rosemary Oil vs. 5% Minoxidil: Clinical Efficacy & Side Effects',
-    description:
-      'Evidence-based comparison of rosemary essential oil and FDA-approved 5% Minoxidil for androgenetic alopecia: timelines, irritation, and combination use.',
-  },
-  'how-to-choose-between-minoxidil-vs-finasteride': {
-    title: 'Finasteride vs. Minoxidil (2026): DHT Blockers & Combo Results',
-    description:
-      'Compare Finasteride (DHT blocker) vs. Minoxidil (growth stimulant): standalone success rates, side effect profiles, and why combining both works best.',
-  },
-  'what-to-expect-from-minoxidil-vs-finasteride': {
-    title: 'Minoxidil vs. Finasteride Timeline: Month-by-Month Regrowth Data',
-    description:
-      'Month-by-month comparison of Minoxidil and Finasteride from shedding phase (weeks 2–6) to peak crown and hairline density at 6–12 months.',
-  },
-  'full-review-of-kirkland-minoxidil-review': {
-    title: 'Kirkland 5% Minoxidil Review (2026): Results, Flaking & Value',
-    description:
-      'Honest clinical review of Kirkland Signature 5% Minoxidil liquid and foam: active FDA equivalence to Rogaine, propylene glycol itch, and beard results.',
-  },
-  'everything-you-need-to-know-about-best-minoxidil-products': {
-    title: 'Best Minoxidil Brands in the US (2026): Foam, Liquid & Cream',
-    description:
-      'Compare the best US Minoxidil formulas for hair and beard growth: Rogaine, Kirkland 5%, and PG-free moisturizing cream bases ranked by skin tolerance.',
-  },
-};
 
 export async function generateMetadata({
   params,
@@ -96,16 +75,14 @@ export async function generateMetadata({
   const post = JSON.parse(fs.readFileSync(postPath, 'utf8'));
   if (post.category !== category) return {};
 
-  const override = CTR_METADATA_OVERRIDES[slug];
-  const rawTitle = (override?.title || post.seoTitle || post.title || '').trim();
+  const rawTitle = (post.seoTitle || post.title || '').trim();
   const titleObj =
     `${rawTitle} | Minoxidil USA`.length <= 60
       ? rawTitle
       : { absolute: rawTitle };
   const description =
-    override?.description ||
     post.excerpt ||
-    `Evidence-based US clinical guide on ${post.title}. Learn how Minoxidil works for hair and beard growth.`;
+    `Evidence-based US guide on ${post.title}. Learn how Minoxidil works for hair and beard growth, side effects, and safe routines.`;
 
   const imageUrl = post.featuredImage
     ? post.featuredImage.startsWith('/')
@@ -129,8 +106,8 @@ export async function generateMetadata({
       images: [
         {
           url: imageUrl,
-          width: 800,
-          height: 500,
+          width: 1200,
+          height: 675,
           alt: post.title,
         },
       ],
@@ -147,16 +124,25 @@ export async function generateMetadata({
 }
 
 /**
- * Splits article HTML after the 2nd <h2> section so we can place a high-viewability
- * mid-article AdSense unit and Clinical Comparison Table right in the middle of the reading experience.
+ * Splits article HTML into up to 3 balanced segments at <h2> boundaries so high-viewability
+ * in-article AdSense units sit cleanly between full reading sections:
+ * - >= 6 H2s: split before H2 #3 and before H2 #5
+ * - 3–5 H2s: split before H2 #3
+ * - < 3 H2s: single segment
  */
-function splitContentForMidAd(html: string): [string, string] {
+function splitContentForAds(html: string): [string, string, string] {
   const h2Matches = Array.from(html.matchAll(/<h2[^>]*>/gi));
-  if (h2Matches.length >= 3 && h2Matches[2].index !== undefined) {
-    const splitIdx = h2Matches[2].index;
-    return [html.slice(0, splitIdx), html.slice(splitIdx)];
+  if (h2Matches.length >= 6 && h2Matches[2].index !== undefined && h2Matches[4].index !== undefined) {
+    return [
+      html.slice(0, h2Matches[2].index),
+      html.slice(h2Matches[2].index, h2Matches[4].index),
+      html.slice(h2Matches[4].index),
+    ];
   }
-  return [html, ''];
+  if (h2Matches.length >= 3 && h2Matches[2].index !== undefined) {
+    return [html.slice(0, h2Matches[2].index), html.slice(h2Matches[2].index), ''];
+  }
+  return [html, '', ''];
 }
 
 function hashSlug(str: string): number {
@@ -165,6 +151,14 @@ function hashSlug(str: string): number {
     h = (h * 31 + str.charCodeAt(i)) >>> 0;
   }
   return h;
+}
+
+function formatDisplayDate(dateStr: string): string {
+  return new Date(`${dateStr}T12:00:00Z`).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
 }
 
 export default async function ArticlePage({
@@ -180,7 +174,6 @@ export default async function ArticlePage({
   const post = JSON.parse(fs.readFileSync(postPath, 'utf8'));
   if (post.category !== category) return notFound();
 
-  // Smart Internal Linking: prioritize Search Console Power Pages & High-Impression Guides
   const indexPath = path.join(process.cwd(), 'content', 'index.json');
   let relatedPosts: any[] = [];
   let sidebarPosts: any[] = [];
@@ -190,23 +183,34 @@ export default async function ArticlePage({
     const allPosts = JSON.parse(fs.readFileSync(indexPath, 'utf8'));
     const seed = hashSlug(slug);
 
-    // 1. Full circular ring across all posts in this category for relatedPosts
-    // Guarantees 100% of the 1,262 articles receive 4 direct incoming internal links
-    const categoryAllOrdered = allPosts.filter((p: any) => p.category === category);
-    const currentCatIdx = categoryAllOrdered.findIndex((p: any) => p.slug === slug);
-    if (categoryAllOrdered.length > 1) {
-      for (let step = 1; step <= Math.min(4, categoryAllOrdered.length - 1); step++) {
-        const nextPost =
-          categoryAllOrdered[(Math.max(0, currentCatIdx) + step) % categoryAllOrdered.length];
-        if (nextPost && nextPost.slug !== slug) {
-          relatedPosts.push(nextPost);
-        }
-      }
-    }
+    // 1. Topic-similarity scorer for Related Posts (shared keywords + category + power-page boost)
+    const currentTokens = tokenizeTopic(`${slug} ${post.title || ''}`);
+    const scoredCandidates = allPosts
+      .filter((p: any) => p.slug !== slug)
+      .map((candidate: any) => {
+        const candTokens = tokenizeTopic(`${candidate.slug} ${candidate.title || ''}`);
+        let shared = 0;
+        currentTokens.forEach((tok) => {
+          if (candTokens.has(tok)) shared += 1;
+        });
+        const sameCategory = candidate.category === category ? 6 : 0;
+        const powerBoost = candidate.isPowerPage ? 3 : 0;
+        return {
+          post: candidate,
+          score: shared * 10 + sameCategory + powerBoost,
+          impressions: candidate.gscImpressions || 0,
+        };
+      })
+      .sort((a: any, b: any) => {
+        if (b.score !== a.score) return b.score - a.score;
+        return b.impressions - a.impressions;
+      });
+
+    relatedPosts = scoredCandidates.slice(0, 4).map((x: any) => x.post);
 
     // 2. Sort same-category posts by Power Page & GSC impressions for Sidebar
-    const sameCategoryByPower = categoryAllOrdered
-      .filter((p: any) => p.slug !== slug)
+    const sameCategoryByPower = allPosts
+      .filter((p: any) => p.category === category && p.slug !== slug)
       .sort((a: any, b: any) => {
         const scoreA = (a.isPowerPage ? 5000 : 0) + (a.gscImpressions || 0);
         const scoreB = (b.isPowerPage ? 5000 : 0) + (b.gscImpressions || 0);
@@ -219,10 +223,8 @@ export default async function ArticlePage({
       sidebarPosts.push(catPool[(startIdx + i) % catPool.length]);
     }
 
-    // Cross-category Power Hub (top 65 GSC Power Pages across the entire site)
-    const allPowerPages = allPosts.filter(
-      (p: any) => p.isPowerPage && p.slug !== slug
-    );
+    // 3. Cross-category Power Hub (top GSC Power Pages across the site)
+    const allPowerPages = allPosts.filter((p: any) => p.isPowerPage && p.slug !== slug);
     if (allPowerPages.length > 0) {
       const hubStart = seed % allPowerPages.length;
       for (let i = 0; i < Math.min(6, allPowerPages.length); i++) {
@@ -237,20 +239,54 @@ export default async function ArticlePage({
       : post.featuredImage
     : 'https://minoxidil-usa.com/images/brand/you-minox.webp';
 
-  const [firstHalfContent, secondHalfContent] = splitContentForMidAd(post.content || '');
+  const [part1Content, part2Content, part3Content] = splitContentForAds(post.content || '');
   const toc: Array<{ id: string; text: string }> = post.toc || [];
   const faqs: Array<{ question: string; answer: string }> = post.faqs || [];
   const clinicalTable: { title: string; headers: string[]; rows: string[][] } | undefined =
     post.clinicalTable;
   const references: Array<{ title: string; source: string; year: string; url: string }> =
     post.references || [];
+  const medicalReviewer:
+    | { name: string; credentials?: string; url?: string; reviewedAt?: string }
+    | undefined = post.medicalReviewer;
+
+  const isUpdated = Boolean(post.updatedAt && post.updatedAt !== post.date);
+  const displayDateStr = isUpdated ? post.updatedAt : post.date;
+
   const amazonContext = getAmazonContextForArticle({
     slug: post.slug,
     title: post.title,
     category: post.category,
   });
 
-  // Combined Article + FAQPage Schema.org JSON-LD for Google Rich Results
+  // Main MedicalWebPage entity for YMYL transparency & drug classification
+  const mainWebPageEntity: Record<string, any> = {
+    '@type': ['WebPage', 'MedicalWebPage'],
+    '@id': `https://minoxidil-usa.com/${category}/${slug}/`,
+    about: {
+      '@type': 'Drug',
+      name: 'Minoxidil',
+      activeIngredient: 'Minoxidil',
+    },
+    medicalAudience: {
+      '@type': 'MedicalAudience',
+      audienceType: 'Patient',
+    },
+  };
+
+  if (medicalReviewer?.name) {
+    mainWebPageEntity.reviewedBy = {
+      '@type': 'Person',
+      name: medicalReviewer.name,
+      ...(medicalReviewer.credentials ? { jobTitle: medicalReviewer.credentials } : {}),
+      ...(medicalReviewer.url ? { url: medicalReviewer.url } : {}),
+    };
+    if (medicalReviewer.reviewedAt) {
+      mainWebPageEntity.lastReviewed = medicalReviewer.reviewedAt;
+    }
+  }
+
+  // Combined Article + MedicalWebPage + FAQPage Schema.org JSON-LD
   const articleSchema: Record<string, any> = {
     '@type': 'Article',
     '@id': `https://minoxidil-usa.com/${category}/${slug}/#article`,
@@ -262,9 +298,13 @@ export default async function ArticlePage({
     inLanguage: 'en-US',
     author: {
       '@type': 'Person',
+      '@id': 'https://minoxidil-usa.com/author/charlie-lingan/#person',
       name: 'Charlie Lingan',
+      alternateName: 'Carlos Eden Lingan Borja',
+      jobTitle: 'Founder & Dermo-Cosmetic Hair Growth Researcher',
       url: 'https://minoxidil-usa.com/author/charlie-lingan/',
       sameAs: [
+        'https://minoxidil-usa.com/carlos-eden-lingan-borja/',
         'https://charlielingan.com/en',
         'https://charlielingan.com/es',
         'https://youminox.com/',
@@ -272,6 +312,7 @@ export default async function ArticlePage({
     },
     publisher: {
       '@type': 'Organization',
+      '@id': 'https://minoxidil-usa.com/#organization',
       name: 'Minoxidil USA — Powered by You Minox',
       url: 'https://minoxidil-usa.com/',
       logo: {
@@ -279,10 +320,7 @@ export default async function ArticlePage({
         url: 'https://minoxidil-usa.com/images/brand/minoxidil-usa-logo.webp',
       },
     },
-    mainEntityOfPage: {
-      '@type': 'WebPage',
-      '@id': `https://minoxidil-usa.com/${category}/${slug}/`,
-    },
+    mainEntityOfPage: mainWebPageEntity,
   };
 
   if (references.length > 0) {
@@ -374,24 +412,35 @@ export default async function ArticlePage({
                       className="text-slate-900 hover:text-primary-700 hover:underline"
                     >
                       Charlie Lingan
-                    </Link>{' '}
-                    &bull;{' '}
-                    <a
-                      href="https://youminox.com/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-primary-700 hover:underline"
-                    >
-                      YouMinox.com
-                    </a>
+                    </Link>
+                    {medicalReviewer?.name && (
+                      <>
+                        {' '}
+                        &bull;{' '}
+                        <span className="font-semibold text-emerald-800">
+                          Medically reviewed by{' '}
+                          {medicalReviewer.url ? (
+                            <a
+                              href={medicalReviewer.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="underline hover:text-emerald-950"
+                            >
+                              {medicalReviewer.name}
+                            </a>
+                          ) : (
+                            medicalReviewer.name
+                          )}
+                          {medicalReviewer.credentials ? `, ${medicalReviewer.credentials}` : ''}
+                        </span>
+                      </>
+                    )}
                   </div>
-                  <time className="text-xs text-slate-500" dateTime={post.updatedAt || post.date}>
-                    Updated{' '}
-                    {new Date(`${post.updatedAt || post.date}T12:00:00Z`).toLocaleDateString('en-US', {
-                      year: 'numeric',
-                      month: 'long',
-                      day: 'numeric',
-                    })}
+                  <time className="text-xs text-slate-500" dateTime={displayDateStr}>
+                    {isUpdated ? 'Updated' : 'Published'} {formatDisplayDate(displayDateStr)}
+                    {medicalReviewer?.reviewedAt
+                      ? ` · Reviewed ${formatDisplayDate(medicalReviewer.reviewedAt)}`
+                      : ''}
                   </time>
                 </div>
               </div>
@@ -405,25 +454,43 @@ export default async function ArticlePage({
                 Try Cream-Based Minoxidil ↗
               </a>
             </div>
+
+            {/* Transparent Editorial & Conflict-of-Interest Disclosure */}
+            <p className="mt-3 text-xs text-slate-600 bg-slate-50 border border-slate-200/80 rounded-xl px-4 py-2.5 leading-relaxed">
+              <strong className="text-slate-800">Editorial Disclosure:</strong> Minoxidil-USA.com is founded and sponsored by{' '}
+              <a
+                href="https://youminox.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary-700 underline hover:text-primary-900"
+              >
+                You Minox (youminox.com)
+              </a>
+              . Our guides cite peer-reviewed PubMed studies and FDA-approved Drug Facts labels for educational purposes only and are not medical advice. See our{' '}
+              <Link href="/editorial-policy/" className="text-primary-700 underline hover:text-primary-900">
+                Editorial Policy
+              </Link>
+              .
+            </p>
           </div>
 
-          {/* Featured Image */}
+          {/* Featured Image (1200x675 Discover-ready) */}
           {post.featuredImage && (
             <div className="mb-6 rounded-2xl overflow-hidden shadow-lg bg-slate-100">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={post.featuredImage}
                 alt={post.title}
-                width={800}
-                height={500}
-                className="w-full h-auto object-cover max-h-[480px]"
+                width={1200}
+                height={675}
+                className="w-full h-auto object-cover aspect-video"
                 fetchPriority="high"
                 decoding="async"
               />
             </div>
           )}
 
-          {/* Clinical Quick Answer Box Above the Fold (Targets Google Featured Snippet & AI Overview) */}
+          {/* Clinical Quick Answer Box Above the Fold */}
           {post.quickAnswer && (
             <div className="my-6 bg-gradient-to-br from-emerald-50/90 via-white to-primary-50/60 border-l-4 border-primary-600 rounded-2xl p-5 sm:p-6 shadow-sm">
               <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-primary-800 mb-2">
@@ -436,7 +503,7 @@ export default async function ArticlePage({
             </div>
           )}
 
-          {/* Interactive Table of Contents (Enables Google Jump-to Sitelinks in SERPs) */}
+          {/* Interactive Table of Contents */}
           {toc.length >= 2 && (
             <nav
               aria-label="Table of Contents"
@@ -462,20 +529,42 @@ export default async function ArticlePage({
             </nav>
           )}
 
-          {/* AdSense Slot #1: Placed BELOW Quick Answer & TOC for Clean Above-the-Fold UX */}
-          <AdSenseUnit format="auto" minHeight="250px" label="Sponsored Advertisement" />
+          {/* AdSense Placement #1: Below Quick Answer & TOC */}
+          <AdSenseUnit
+            format="auto"
+            minHeight="250px"
+            placement="article-top"
+            label="Sponsored Advertisement"
+          />
 
           {/* Article Body Part 1 */}
           <div
             className={`article-content prose prose-lg max-w-none bg-white p-6 sm:p-10 ${
-              secondHalfContent ? 'rounded-t-2xl border-b-0' : 'rounded-2xl mb-8'
+              part2Content ? 'rounded-t-2xl border-b-0' : 'rounded-2xl mb-8'
             } border border-slate-200/80 shadow-sm`}
-            dangerouslySetInnerHTML={{ __html: firstHalfContent }}
+            dangerouslySetInnerHTML={{ __html: part1Content }}
           />
 
-          {/* Clinical Data Table (Captures Google Table Snippets & Increases Time on Page) */}
+          {/* AdSense Placement #2: Prime Mid-Article In-Content Placement (above Clinical Table & Amazon box) */}
+          {part2Content && (
+            <div className="bg-white px-6 sm:px-10 py-2 border-x border-slate-200/80">
+              <AdSenseUnit
+                format="fluid"
+                layout="in-article"
+                minHeight="250px"
+                placement="article-mid-1"
+                className="my-4"
+              />
+            </div>
+          )}
+
+          {/* Clinical Data Table */}
           {clinicalTable && (
-            <div className="bg-white px-6 sm:px-10 py-4 border-x border-slate-200/80">
+            <div
+              className={`bg-white px-6 sm:px-10 py-4 ${
+                part2Content ? 'border-x' : 'border rounded-2xl mb-6'
+              } border-slate-200/80`}
+            >
               <div className="rounded-xl border border-slate-200 overflow-hidden shadow-sm">
                 <div className="bg-slate-900 text-white px-4 py-3 text-sm sm:text-base font-extrabold flex items-center justify-between">
                   <span>📊 {clinicalTable.title}</span>
@@ -516,36 +605,60 @@ export default async function ArticlePage({
             </div>
           )}
 
-          {/* Mid-Article Men's Grooming Amazon Affiliate Recommendation */}
-          <div
-            className={`bg-white px-6 sm:px-10 py-2 ${
-              secondHalfContent ? 'border-x border-slate-200/80' : 'rounded-2xl border border-slate-200/80 mb-8'
-            }`}
-          >
-            <AmazonAffiliateBox
-              variant="inline"
-              sectionTitle={amazonContext.sectionTitle}
-              sectionSubtitle={amazonContext.sectionSubtitle}
-              products={amazonContext.products}
-            />
-          </div>
-
-          {/* AdSense Slot #2: Mid-Article In-Content Placement */}
-          {secondHalfContent && (
+          {/* 3-Segment Content Flow (for articles with >= 6 H2s) vs 2-Segment Flow */}
+          {part3Content ? (
             <>
+              <div
+                className="article-content prose prose-lg max-w-none bg-white px-6 sm:px-10 py-4 border-x border-slate-200/80"
+                dangerouslySetInnerHTML={{ __html: part2Content }}
+              />
+              {/* AdSense Placement #3: Lower-Mid In-Article Unit */}
               <div className="bg-white px-6 sm:px-10 py-2 border-x border-slate-200/80">
                 <AdSenseUnit
                   format="fluid"
                   layout="in-article"
                   minHeight="250px"
+                  placement="article-mid-2"
                   className="my-4"
+                />
+              </div>
+              <div className="bg-white px-6 sm:px-10 py-2 border-x border-slate-200/80">
+                <AmazonAffiliateBox
+                  variant="inline"
+                  sectionTitle={amazonContext.sectionTitle}
+                  sectionSubtitle={amazonContext.sectionSubtitle}
+                  products={amazonContext.products}
                 />
               </div>
               <div
                 className="article-content prose prose-lg max-w-none bg-white p-6 sm:p-10 pt-4 rounded-b-2xl border border-t-0 border-slate-200/80 shadow-sm mb-8"
-                dangerouslySetInnerHTML={{ __html: secondHalfContent }}
+                dangerouslySetInnerHTML={{ __html: part3Content }}
               />
             </>
+          ) : part2Content ? (
+            <>
+              <div className="bg-white px-6 sm:px-10 py-2 border-x border-slate-200/80">
+                <AmazonAffiliateBox
+                  variant="inline"
+                  sectionTitle={amazonContext.sectionTitle}
+                  sectionSubtitle={amazonContext.sectionSubtitle}
+                  products={amazonContext.products}
+                />
+              </div>
+              <div
+                className="article-content prose prose-lg max-w-none bg-white p-6 sm:p-10 pt-4 rounded-b-2xl border border-t-0 border-slate-200/80 shadow-sm mb-8"
+                dangerouslySetInnerHTML={{ __html: part2Content }}
+              />
+            </>
+          ) : (
+            <div className="bg-white px-6 sm:px-10 py-2 rounded-2xl border border-slate-200/80 mb-8">
+              <AmazonAffiliateBox
+                variant="inline"
+                sectionTitle={amazonContext.sectionTitle}
+                sectionSubtitle={amazonContext.sectionSubtitle}
+                products={amazonContext.products}
+              />
+            </div>
           )}
 
           {/* Visible FAQ Accordion Section (Matches FAQPage Schema 100%) */}
@@ -578,7 +691,7 @@ export default async function ArticlePage({
             </section>
           )}
 
-          {/* Clinical Sources & Scientific References (YMYL E-E-A-T Trust Signal) */}
+          {/* Clinical Sources & Scientific References */}
           {references.length > 0 && (
             <section
               aria-label="Clinical Sources and References"
@@ -627,10 +740,10 @@ export default async function ArticlePage({
             products={amazonContext.products}
           />
 
-          {/* AdSense Slot #3: End of Article */}
-          <AdSenseUnit format="auto" minHeight="280px" />
+          {/* AdSense Placement #4: End of Article */}
+          <AdSenseUnit format="auto" minHeight="280px" placement="article-bottom" />
 
-          {/* Internal PageRank Hub: Links directly to Top Search Console Power Pages */}
+          {/* Internal PageRank Hub */}
           {powerHubPosts.length > 0 && (
             <section className="mt-10 bg-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-lg">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
@@ -660,12 +773,12 @@ export default async function ArticlePage({
           )}
         </article>
 
-        {/* Sticky Sidebar Column (4 cols) — High Desktop RPM + You Minox Funnel */}
+        {/* Sticky Sidebar Column (4 cols) */}
         <aside className="lg:col-span-4 space-y-8">
           {/* You Minox Product Card */}
           <div className="bg-gradient-to-b from-slate-900 to-primary-950 text-white rounded-2xl p-6 shadow-xl border border-primary-500/30">
             <span className="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-primary-500/20 text-primary-300 border border-primary-400/30 mb-3">
-              #1 Recommended Formula
+              Sponsor Spotlight
             </span>
             <div className="bg-white rounded-xl p-3 mb-4 flex items-center justify-center">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -707,7 +820,7 @@ export default async function ArticlePage({
             products={amazonContext.products}
           />
 
-          {/* Trending Power Pages in Category Box (Increases Pages/Session & Ad Impressions) */}
+          {/* Trending Power Pages in Category Box */}
           {sidebarPosts.length > 0 && (
             <div className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
               <h3 className="text-lg font-extrabold text-slate-900 mb-4 pb-2 border-b border-slate-100">
@@ -725,9 +838,9 @@ export default async function ArticlePage({
                         src={sp.featuredImage || '/images/brand/you-minox.webp'}
                         alt={sp.title}
                         width={80}
-                        height={56}
+                        height={45}
                         loading="lazy"
-                        className="w-20 h-14 rounded-lg object-cover flex-shrink-0 bg-slate-100 group-hover:opacity-90 transition-opacity"
+                        className="w-20 h-12 rounded-lg object-cover flex-shrink-0 bg-slate-100 group-hover:opacity-90 transition-opacity"
                       />
                       <span className="text-sm font-bold text-slate-800 group-hover:text-primary-700 transition-colors line-clamp-2 leading-snug">
                         {sp.title}
@@ -739,14 +852,20 @@ export default async function ArticlePage({
             </div>
           )}
 
-          {/* Sticky Desktop AdSense Unit (High Viewability) */}
+          {/* AdSense Placement #5: Sticky Desktop Sidebar */}
           <div className="sticky top-28">
-            <AdSenseUnit format="auto" minHeight="300px" label="Sponsored" className="my-0" />
+            <AdSenseUnit
+              format="auto"
+              minHeight="300px"
+              placement="article-sidebar"
+              label="Sponsored"
+              className="my-0"
+            />
           </div>
         </aside>
       </div>
 
-      {/* Related Articles Grid (Like Recetasdeperu.com) */}
+      {/* Topic-Similar Related Articles Grid */}
       {relatedPosts.length > 0 && (
         <section className="mt-16 pt-10 border-t border-slate-200">
           <div className="flex items-center justify-between mb-6">

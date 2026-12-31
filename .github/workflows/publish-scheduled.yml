@@ -1,8 +1,6 @@
 name: Publish Scheduled Minoxidil Articles (Every 30 Min)
 
 on:
-  schedule:
-    - cron: '*/30 * * * *'
   workflow_dispatch:
 
 permissions:

@@ -10,6 +10,14 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://minoxidil-usa.com/legal-notice/',
   },
+  openGraph: {
+    title: 'Legal Notice | Minoxidil USA',
+    description: 'Legal Notice and Ownership Information for Minoxidil USA (minoxidil-usa.com).',
+    url: 'https://minoxidil-usa.com/legal-notice/',
+    type: 'website',
+    locale: 'en_US',
+    siteName: 'Minoxidil USA',
+  },
 };
 
 export default function LegalNoticePage() {

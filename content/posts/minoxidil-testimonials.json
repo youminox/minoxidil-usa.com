@@ -5,7 +5,7 @@
   "category": "reviews",
   "categoryName": "Reviews",
   "date": "2025-11-19",
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2025-11-19",
   "readingTime": 6,
   "excerpt": "Minoxidil has garnered a significant amount of attention from users seeking effective solutions for hair loss.",
   "featuredImage": "/images/posts/minoxidil-testimonials.webp",
@@ -66,10 +66,10 @@
   },
   "references": [
     {
-      "title": "FDA OTC Drug Monograph & Labeling for Topical Minoxidil (2% and 5%)",
-      "source": "U.S. Food and Drug Administration (FDA)",
-      "year": "2024",
-      "url": "https://www.accessdata.fda.gov/scripts/cder/daf/"
+      "title": "Minoxidil Topical Aerosol, 5% (For Men) — FDA Drug Facts Label",
+      "source": "NIH DailyMed",
+      "year": "2026",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=52210e2d-d87c-4b53-9b58-95c65c9d11fa"
     },
     {
       "title": "A multicenter, randomized, placebo-controlled, double-blind clinical trial of a novel formulation of 5% minoxidil topical foam versus placebo in the treatment of androgenetic alopecia in men",

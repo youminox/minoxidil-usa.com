@@ -73,6 +73,10 @@
   display: block;
 }
 
+ins.adsbygoogle[data-ad-status="unfilled"] {
+  display: none !important;
+}
+
 /* Hero Floating Bubbles & Glow Animation */
 .hero-bubbles {
   position: absolute;

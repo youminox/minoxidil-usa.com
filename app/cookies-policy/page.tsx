@@ -10,6 +10,14 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://minoxidil-usa.com/cookies-policy/',
   },
+  openGraph: {
+    title: 'Cookies Policy | Minoxidil USA',
+    description: 'Cookies Policy for Minoxidil USA (minoxidil-usa.com).',
+    url: 'https://minoxidil-usa.com/cookies-policy/',
+    type: 'website',
+    locale: 'en_US',
+    siteName: 'Minoxidil USA',
+  },
 };
 
 export default function CookiesPolicyPage() {

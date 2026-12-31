@@ -10,6 +10,14 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://minoxidil-usa.com/privacy-policy/',
   },
+  openGraph: {
+    title: 'Privacy Policy | Minoxidil USA',
+    description: 'Privacy Policy for Minoxidil USA (minoxidil-usa.com). Learn how we collect, use, and protect your personal data and cookies.',
+    url: 'https://minoxidil-usa.com/privacy-policy/',
+    type: 'website',
+    locale: 'en_US',
+    siteName: 'Minoxidil USA',
+  },
 };
 
 export default function PrivacyPolicyPage() {

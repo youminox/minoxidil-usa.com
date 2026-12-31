@@ -25,11 +25,11 @@ export default function HomePage() {
   const categories = getCategories();
 
   const editorsPickSlugs = [
-    'cream-based-minoxidil-vs-liquid-and-foam-complete-comparison',
     'minoxidil-foam-vs-liquid',
+    'oral-vs-topical-minoxidil',
     'minoxidil-vs-finasteride',
-    'rosemary-oil-vs-minoxidil',
-    'derma-roller-microneedling-and-minoxidil-routine-wait-times',
+    'best-minoxidil-brands-and-products',
+    'mens-vs-womens-rogaine-minoxidil',
     'how-to-fill-patchy-beard-with-cream-minoxidil-timeline',
   ];
   const postBySlug = new Map(posts.map((p) => [p.slug, p]));
@@ -75,7 +75,7 @@ export default function HomePage() {
         name: 'Minoxidil USA',
         url: 'https://minoxidil-usa.com/',
         description:
-          'Learn everything about Minoxidil USA: how it works, benefits, side effects, and the best cream-based products by You Minox for hair and beard growth.',
+          'Learn everything about Minoxidil USA: how it works, benefits, side effects, and topical vs. cream-based formulations for hair and beard growth.',
         inLanguage: 'en-US',
         publisher: {
           '@id': 'https://minoxidil-usa.com/#organization',
@@ -89,7 +89,10 @@ export default function HomePage() {
         sameAs: ['https://youminox.com/'],
         founder: {
           '@type': 'Person',
+          '@id': 'https://minoxidil-usa.com/author/charlie-lingan/#person',
           name: 'Charlie Lingan',
+          alternateName: 'Carlos Eden Lingan Borja',
+          url: 'https://minoxidil-usa.com/author/charlie-lingan/',
         },
         sponsor: {
           '@type': 'Organization',
@@ -238,7 +241,7 @@ export default function HomePage() {
           </div>
 
           <div className="mt-12">
-            <AdSenseUnit format="auto" minHeight="250px" />
+            <AdSenseUnit format="auto" minHeight="250px" placement="home-top" />
           </div>
         </div>
       </section>
@@ -405,6 +408,10 @@ export default function HomePage() {
             {hairAndWomenGuides.map((post) => (
               <ArticleCard key={post.slug} post={post} />
             ))}
+          </div>
+
+          <div className="mt-12">
+            <AdSenseUnit format="auto" minHeight="250px" placement="home-bottom" />
           </div>
         </div>
       </section>

@@ -1,23 +1,23 @@
 import type { Metadata } from 'next';
-import { Inter, Outfit } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import MinoxidilUsaChatWidget from '@/components/MinoxidilUsaChatWidget';
+import LazyChatWidget from '@/components/LazyChatWidget';
 import AmazonClickTracker from "./AmazonClickTracker";
 
-const inter = Inter({
-  subsets: ['latin'],
+const inter = localFont({
+  src: './fonts/inter-latin.woff2',
   display: 'swap',
   variable: '--font-inter',
-  weight: ['400', '500', '600', '700'],
+  weight: '400 700',
 });
 
-const outfit = Outfit({
-  subsets: ['latin'],
+const outfit = localFont({
+  src: './fonts/outfit-latin.woff2',
   display: 'swap',
   variable: '--font-outfit',
-  weight: ['600', '700', '800'],
+  weight: '600 800',
 });
 
 export const metadata: Metadata = {
@@ -78,8 +78,6 @@ export default function RootLayout({
   return (
     <html lang="en-US" className={`${inter.variable} ${outfit.variable}`}>
       <head>
-        <meta name="google-site-verification" content="Eo980c9uw-ZN9yVjfmOxYxw5SsQtyMn7NSc4SOprwOY" />
-        <meta name="google-adsense-account" content="ca-pub-1070738569472471" />
         <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net" />
         <script
@@ -92,8 +90,8 @@ export default function RootLayout({
         <Header />
         <main className="flex-grow pt-[96px]">{children}</main>
         <Footer />
-        <MinoxidilUsaChatWidget />
-              <AmazonClickTracker />
+        <LazyChatWidget />
+        <AmazonClickTracker />
       </body>
     </html>
   );

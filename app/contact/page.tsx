@@ -9,6 +9,15 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://minoxidil-usa.com/contact/',
   },
+  openGraph: {
+    title: 'Contact Minoxidil USA — Editorial Team & Inquiries',
+    description:
+      'Contact the Minoxidil-USA.com editorial team for clinical citation corrections, content suggestions, partnerships, or privacy requests.',
+    url: 'https://minoxidil-usa.com/contact/',
+    type: 'website',
+    locale: 'en_US',
+    siteName: 'Minoxidil USA',
+  },
 };
 
 export default function ContactPage() {
@@ -91,7 +100,7 @@ export default function ContactPage() {
 
           <h2>Response Time &amp; Editorial Standards</h2>
           <p>
-            We review all editorial messages within <strong>2–3 business days</strong>. Learn more about how we source PubMed studies and FDA OTC monographs on our{' '}
+            We review all editorial messages within <strong>2–3 business days</strong>. Learn more about how we source PubMed studies and FDA-approved Drug Facts labels on our{' '}
             <Link href="/about/" className="text-primary-700 font-semibold">
               About Minoxidil USA
             </Link>{' '}
